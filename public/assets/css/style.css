@@ -1,0 +1,107 @@
+:root {
+    --navy: #162640;
+    --burgundy: #a20d41;
+    --background: #f5f7fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Malgun Gothic", Arial, sans-serif;
+    color: #222;
+    background: #fff;
+}
+
+.notice-banner {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 5%;
+    text-align: center;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 5%;
+    gap: 20px;
+}
+
+.site-header h1 {
+    font-size: 24px;
+    color: var(--burgundy);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    padding: 85px 8%;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(120deg, #162640, #285580);
+}
+
+.hero h2 {
+    font-size: 32px;
+}
+
+.facility-grid {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.facility-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 35px 25px;
+    background: var(--background);
+}
+
+.facility-card h3 {
+    color: var(--navy);
+}
+
+.notices {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 25px;
+    border-top: 3px solid var(--burgundy);
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #fff;
+    background: var(--navy);
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+    }
+
+    .facility-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+}
