@@ -1,110 +1,20 @@
 <?php
-declare(strict_types=1);
-
-require_once dirname(__DIR__) . '/app/config/database.php';
-require_once dirname(__DIR__) . '/app/auth/session.php';
-
+require_once dirname(__DIR__).'/app/views/layout.php';
 start_app_session();
-
-$error = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim((string)($_POST['username'] ?? ''));
-    $password = (string)($_POST['password'] ?? '');
-
-    $stmt = db()->prepare(
-        'SELECT u.*, c.contract_status
-         FROM users u
-         LEFT JOIN companies c ON u.company_id = c.id
-         WHERE u.username = ?
-         LIMIT 1'
-    );
-    $stmt->execute([$username]);
-    $user = $stmt->fetch();
-
-    $allowed = $user
-        && $user['account_status'] !== 'DISABLED'
-        && (
-            $user['role'] !== 'CONTRACTOR'
-            || $user['contract_status'] === 'ACTIVE'
-        );
-
-    if ($allowed && password_verify($password, $user['password_hash'])) {
-        session_regenerate_id(true);
-        $_SESSION['user_id'] = (int)$user['id'];
-
-        header('Location: /portal/', true, 303);
-        exit;
+if(user()) { redirect_to(home_for(user())); }
+$error='';
+if($_SERVER['REQUEST_METHOD']==='POST') {
+    check_csrf();
+    $username=limited_text($_POST['username']??'',50); $password=(string)($_POST['password']??'');
+    $stmt=query('SELECT u.*,c.contract_status FROM users u LEFT JOIN companies c ON c.id=u.company_id WHERE u.username=? LIMIT 1',[$username]); $u=$stmt->fetch();
+    $allowed=$u && $u['account_status']!=='DISABLED' && ($u['role']!=='CONTRACTOR'||$u['contract_status']==='ACTIVE');
+    if($allowed && password_verify($password,$u['password_hash'])) {
+        session_regenerate_id(true); $_SESSION['user_id']=(int)$u['id']; unset($GLOBALS['app_user']); user();
+        audit('login','success',['http_status'=>303]); redirect_to(home_for($u));
     }
-
-    $error = '아이디 또는 비밀번호를 확인해주세요.';
+    audit('login','failure',['username'=>$username,'reason'=>'invalid_credentials_or_account_state','http_status'=>401]);
+    http_response_code(401); $error='아이디 또는 비밀번호를 확인해 주세요.';
 }
+page_header('통합 로그인');
 ?>
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>로그인 | 가상 공항시설공사</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
-    <style>
-        .login-wrap {
-            max-width: 430px;
-            margin: 80px auto;
-            padding: 36px;
-            border: 1px solid #ddd;
-            border-radius: 12px;
-        }
-        .login-wrap label {
-            display: block;
-            margin-top: 18px;
-            font-weight: bold;
-        }
-        .login-wrap input {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            margin-top: 8px;
-            border: 1px solid #bbb;
-            border-radius: 5px;
-        }
-        .login-wrap button {
-            width: 100%;
-            margin-top: 24px;
-            padding: 14px;
-            background: #a20d41;
-            color: white;
-            border: 0;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .error { color: #b00020; }
-    </style>
-</head>
-<body>
-    <header class="site-header">
-        <h1>가상 공항시설공사</h1>
-        <a href="/">홈페이지</a>
-    </header>
-
-    <main class="login-wrap">
-        <h2>협력업무 포털 로그인</h2>
-        <p>시설 유지보수 업무관리 시스템</p>
-
-        <?php if ($error !== ''): ?>
-            <p class="error" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
-        <?php endif; ?>
-
-        <form method="post">
-            <label for="username">아이디</label>
-            <input id="username" name="username" autocomplete="username" required>
-
-            <label for="password">비밀번호</label>
-            <input id="password" name="password" type="password"
-                   autocomplete="current-password" required>
-
-            <button type="submit">로그인</button>
-        </form>
-    </main>
-</body>
-</html>
+<main id="main" class="login-section container"><section class="login-intro"><span class="eyebrow">WELCOME TO HANEUL</span><h1>여행과 일상,<br>하나로 이어지는 하늘.</h1><p>일반 이용자·협력업체·공사 담당자를 위한<br>나에게 맞는 서비스를 시작하세요.</p><div class="login-benefit"><?=icon('file',28)?><div><strong>문의부터 업무까지 한 곳에서</strong><p>고객 문의 · 작업 보고 · 처리 결과 확인</p></div></div><div class="login-benefit"><?=icon('shield',28)?><div><strong>소속에 맞는 안전한 업무공간</strong><p>이용자·업체·담당 부서별 정보 보호</p></div></div><a class="inline-link" href="/resources.php">처음 이용하시나요? 이용안내 <?=icon('arrow',18)?></a></section><section class="login-card"><div class="login-card-title"><?=icon('user',30)?><h2>통합 로그인</h2><p>발급받은 이용자 또는 업무 계정으로 로그인해 주세요.</p></div><?php if($error):?><div class="form-error" role="alert"><?=e($error)?></div><?php endif;?><form method="post"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>"><label for="username">아이디</label><input id="username" name="username" maxlength="50" placeholder="아이디를 입력해 주세요" autocomplete="username" required value="<?=e($_POST['username']??'')?>"><label for="password">비밀번호</label><input id="password" type="password" name="password" placeholder="비밀번호를 입력해 주세요" autocomplete="current-password" required><button class="button full-width" type="submit">로그인 <?=icon('arrow',19)?></button></form><div class="login-help"><strong>계정 이용 안내</strong><p>이 실습에서는 미리 발급한 합성 계정을 사용합니다. 일반 이용자는 문의내역으로, 직원·협력업체는 업무공간으로 이동합니다.</p></div></section></main><?php page_footer(); ?>

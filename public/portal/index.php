@@ -1,28 +1,6 @@
 <?php
-declare(strict_types=1);
-
-require_once dirname(__DIR__, 2) . '/app/auth/session.php';
-
-$userId = require_login();
+require_once dirname(__DIR__,2).'/app/views/layout.php';
+$u=login_required(); if($u['role']==='VISITOR') { redirect_to('/account/'); } $jobs=scoped_jobs($u); $stats=array_count_values(array_column($jobs,'status'));
+page_header('업무 현황','portal',true); sub_hero('협력업무 현황','작업의 시작부터 결과 확인까지, 필요한 업무를 한눈에 확인하세요.','협력업무'); portal_nav('dashboard');
 ?>
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>업무 포털</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
-    <header class="site-header">
-        <h1>가상 공항시설공사</h1>
-        <a href="/logout.php">로그아웃</a>
-    </header>
-    <main class="notices">
-        <h2>협력업무 포털</h2>
-        <p>로그인에 성공했습니다.</p>
-        <p>사용자 ID: <?= (int)$userId ?></p>
-        <p>업무관리 대시보드를 준비하고 있습니다.</p>
-    </main>
-</body>
-</html>
+<main id="main" class="container portal-main"><div class="welcome-row"><div><span class="eyebrow">MY WORKSPACE</span><h2><?=e($u['full_name'])?>님, 반갑습니다.</h2><p><?=e($u['role']==='STAFF'?$u['department_name']:$u['company_name'])?>의 작업 및 처리 현황입니다.</p></div><a class="button" href="/portal/jobs.php<?=$u['role']==='STAFF'?'?new=1':''?>"><?=$u['role']==='STAFF'?'새 작업 등록':'배정 작업 확인'?> <?=icon('arrow',18)?></a></div><div class="stat-grid"><?php foreach([['전체 업무',count($jobs),'file'],['배정·진행 중',($stats['ASSIGNED']??0)+($stats['REJECTED']??0),'building'],['검토 대기',$stats['SUBMITTED']??0,'clock'],['승인 완료',$stats['APPROVED']??0,'check']] as $stat):?><div class="stat-card"><div><p><?=$stat[0]?></p><strong><?=$stat[1]?></strong><small>건</small></div><span><?=icon($stat[2],28)?></span></div><?php endforeach;?></div><div class="dashboard-columns"><section class="panel"><div class="panel-heading"><h3>최근 작업</h3><a href="/portal/jobs.php">전체 보기 +</a></div><div class="table-wrap"><table><thead><tr><th>작업명</th><th>시설</th><th>상태</th></tr></thead><tbody><?php foreach(array_slice($jobs,0,5) as $j):?><tr><td><a class="table-title" href="/portal/job.php?id=<?=$j['id']?>"><?=e($j['title'])?></a><small class="table-sub">HAP-<?=sprintf('%04d',$j['id'])?></small></td><td class="muted"><?=e($j['facility_name'])?></td><td><?=badge($j['status'])?></td></tr><?php endforeach;?><?php if(!$jobs):?><tr><td colspan="3" class="empty">현재 소속에 배정된 작업이 없습니다.</td></tr><?php endif;?></tbody></table></div></section><aside class="support-panel"><span class="eyebrow">PARTNER GUIDE</span><h3>정확한 기록이<br>안전한 업무를 만듭니다.</h3><p>제출 전 작업번호와 첨부자료를 확인해 주세요. 담당자가 변경되면 소속과 권한을 함께 확인해 주세요.</p><a class="inline-link" href="/resources.php">이용안내 확인 <?=icon('arrow',18)?></a><div class="support-icon"><?=icon('shield',64)?></div></aside></div></main><?php page_footer(); ?>

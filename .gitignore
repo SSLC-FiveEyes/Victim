@@ -13,8 +13,12 @@ node_modules/
 .idea/
 
 public/uploads/
+storage/documents/
 storage/logs/
 storage/sessions/
+__pycache__/
+*.pyc
+test-results/
 
 *.pem
 *.key

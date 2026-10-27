@@ -1,0 +1,8 @@
+<?php
+require_once dirname(__DIR__).'/app/views/layout.php';
+$id=(int)($_GET['id']??0); $q=limited_text($_GET['q']??'',100);
+$n=$id?query('SELECT * FROM notices WHERE id=?',[$id])->fetch():null;
+if($id&&!$n) { abort_page(404,'소식을 찾을 수 없습니다','공지사항 목록에서 다시 확인해 주세요.'); }
+page_header('알림·소식','notices'); sub_hero('알림·소식','하늘공항공사의 새로운 소식과 업무 안내를 전해드립니다.','알림·소식');
+?>
+<main id="main" class="container content-section"><?php if($n):?><article class="notice-detail"><span class="category"><?=e($n['category'])?></span><h2><?=e($n['title'])?></h2><p class="muted">등록일 <?=e(substr($n['published_at'],0,10))?> · 하늘공항공사</p><div class="article-body"><?=nl2br(e($n['body']))?></div><a class="button button-outline" href="/notices.php">목록으로</a></article><?php else:$rows=query('SELECT * FROM notices WHERE title LIKE ? ORDER BY is_pinned DESC,published_at DESC',['%'.$q.'%'])->fetchAll();?><div class="list-tools"><p>전체 <strong><?=count($rows)?></strong>건</p><form class="search-form" method="get"><label class="sr-only" for="q">공지사항 검색</label><input id="q" name="q" value="<?=e($q)?>" placeholder="검색어를 입력해 주세요"><button class="button"><?=icon('search',18)?>검색</button></form></div><div class="table-wrap"><table><thead><tr><th>구분</th><th>제목</th><th>등록일</th></tr></thead><tbody><?php foreach($rows as $row):?><tr><td><span class="category"><?=e($row['category'])?></span></td><td><a class="table-title" href="?id=<?=$row['id']?>"><?= $row['is_pinned']?'<span class="pin">공지</span>':''?><?=e($row['title'])?></a></td><td class="muted nowrap"><?=e(substr($row['published_at'],0,10))?></td></tr><?php endforeach;?><?php if(!$rows):?><tr><td colspan="3" class="empty">검색 결과가 없습니다.</td></tr><?php endif;?></tbody></table></div><?php endif;?></main><?php page_footer(); ?>

@@ -1,0 +1,6 @@
+service_id,service_name,route,owner_role,technology,verification_state
+partner-portal,협력업체 업무지원 포털,/portal/,공사 업무 담당자,Apache PHP MySQL,lab-only
+legacy-archive,개편 이전 자료실,/legacy/,구형 서비스 유지보수 담당자,동일 Apache PHP의 논리 서비스,lab-only
+public-web,공공 안내·정보 누리집,/,공개서비스 담당자,Apache PHP MySQL,local-functional-check
+customer-center,고객 문의·답변,/customer/,운영지원·시설관리 담당자,동일 Apache PHP의 논리 서비스,local-functional-check
+reservation-service,가상 통합예약,/reservations/,여객서비스 담당자,동일 Apache PHP의 논리 서비스,local-functional-check

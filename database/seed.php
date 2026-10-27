@@ -3,25 +3,13 @@ declare(strict_types=1);
 
 /*
  * 교육용 데이터 초기 생성 프로그램
- * 실행 위치: Ubuntu CLI
+ * 실행 위치: PHP CLI (컨테이너 또는 서버)
  * 실행 조건: 비어 있는 프로젝트 DB
  */
 
-$password = getenv('AIRPORT_DB_PASSWORD');
-
-if (!$password) {
-    exit("AIRPORT_DB_PASSWORD 환경변수가 필요합니다.\n");
-}
-
-$pdo = new PDO(
-    'mysql:host=localhost;dbname=airport_portal;charset=utf8mb4',
-    'airport_app',
-    $password,
-    [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-    ]
-);
+if (PHP_SAPI !== 'cli') { exit(1); }
+require_once dirname(__DIR__) . '/app/config/database.php';
+$pdo = db();
 
 $existing = (int)$pdo->query(
     'SELECT COUNT(*) FROM users'
@@ -66,7 +54,9 @@ try {
     }
 
     // 교육용 초기 비밀번호 (PHP 해시로 저장)
-    $hash = password_hash('LabDemo!2026', PASSWORD_DEFAULT);
+    $demoPassword = getenv('AIRPORT_DEMO_PASSWORD');
+    if (!$demoPassword) { throw new RuntimeException('AIRPORT_DEMO_PASSWORD is required for demo seeding'); }
+    $hash = password_hash($demoPassword, PASSWORD_DEFAULT);
 
     $users = [
         [1, 'staff01', '시설관리 담당자', 'STAFF', 1, null, 'ACTIVE'],

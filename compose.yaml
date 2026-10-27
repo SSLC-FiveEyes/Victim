@@ -1,0 +1,41 @@
+name: victim-portal
+services:
+  web:
+    build: .
+    ports:
+      - "${AIRPORT_BIND_IP:-127.0.0.1}:${AIRPORT_WEB_PORT:-8088}:80"
+    environment:
+      AIRPORT_DB_HOST: db
+      AIRPORT_DB_NAME: airport_portal
+      AIRPORT_DB_USER: airport_app
+      AIRPORT_DB_PASSWORD: ${AIRPORT_DB_PASSWORD:?Run python3 scripts/setup.py first}
+      AIRPORT_DEMO_PASSWORD: ${AIRPORT_DEMO_PASSWORD:-LabDemo!2026}
+      AIRPORT_AUTO_SEED: ${AIRPORT_AUTO_SEED:-1}
+      AIRPORT_LAB_MODE: ${AIRPORT_LAB_MODE:-baseline}
+    volumes:
+      - ./storage:/var/www/airport/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/health.php') === false ? 1 : 0);"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  db:
+    image: mysql:8.4.13@sha256:76f0358884cb92d9a086d24e5671c38048d3fef40f2588703d73eb55392d6b69
+    environment:
+      MYSQL_DATABASE: airport_portal
+      MYSQL_USER: airport_app
+      MYSQL_PASSWORD: ${AIRPORT_DB_PASSWORD:?Run python3 scripts/setup.py first}
+      MYSQL_ROOT_PASSWORD: ${AIRPORT_DB_ROOT_PASSWORD:?Run python3 scripts/setup.py first}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -u\"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+    mem_limit: 768m
+volumes:
+  mysql-data:

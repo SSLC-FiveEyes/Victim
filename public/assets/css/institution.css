@@ -1,0 +1,207 @@
+/* Public institution layout: large Korean text, flat panels and document tables. */
+:root {--ink:#222;--navy:#24282e;--navy-dark:#171c23;--muted:#555;--line:#ddd;--pale:#f7f7f7;--red:#9c1438;--red-dark:#75102a;--radius:0}
+body {font-family:"Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;font-size:18px;line-height:1.8;color:#222}
+h1,h2,h3 {letter-spacing:-.035em}
+.container {width:min(1440px,calc(100% - 70px))}
+.eyebrow,.hero-caption,.hero-note,.business-number,.audience-number,.line {display:none}
+.government-bar {font-size:13px;background:#f4f4f4;color:#555}
+.utility {font-size:15px;color:#666;border-bottom:1px solid #eee}
+.utility .container {min-height:39px;gap:22px}
+.brand strong {font-size:28px;color:#303030;letter-spacing:-.06em}
+.brand small {font-size:9px;letter-spacing:.5px;color:#555}
+.brand-symbol {border-radius:0;border:0;color:var(--red);transform:none;width:44px}
+.brand-symbol svg {width:42px;height:42px;transform:none;stroke-width:2}
+.header-inner {height:112px;gap:24px}
+#main-nav {gap:25px}
+.nav-group>summary {font-size:20px;font-weight:750}
+.nav-group[open]>summary {border-bottom-width:3px}
+.mega-panel {box-shadow:none;border-top:1px solid #ddd;border-bottom:2px solid #777}
+.mega-inner {padding-top:26px;padding-bottom:36px}
+.mega-section-title {font-size:18px;margin-bottom:28px}
+.mega-columns {gap:30px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.mega-columns h3 {font-size:20px;margin-bottom:20px;color:#111}
+.mega-columns a {font-size:17px;line-height:1.8;margin-bottom:11px;color:#555}
+.booking-strip {background:#f8f8f8}
+.booking-strip>.container {font-size:17px;gap:26px;min-height:58px}
+.home-hero {background:#edf0f2}
+.home-hero-photo .hero-content {height:530px}
+.hero-copy h1 {font-size:49px;line-height:1.5;color:#142334;letter-spacing:-2px;font-weight:750}
+.hero-copy>p {font-size:20px;line-height:1.9;color:#344450}
+.home-hero-photo .hero-copy {width:57%;padding-top:0}
+.button {font-size:17px;min-height:48px;padding:12px 25px;border-radius:0;font-weight:600;box-shadow:none}
+.button-outline {border-color:#999;color:#333}
+.inline-link {font-size:17px;font-weight:600}
+.quick-services {padding:26px 0}
+.quick-title small {display:none}
+.quick-title strong {font-size:22px}
+.quick-services>a {font-size:17px;font-weight:600}
+.quick-icon {background:none!important;color:#444!important}
+.audience-section {padding-top:55px}
+.audience-grid {gap:0;border-top:2px solid #333;border-bottom:1px solid #ccc}
+.audience-card {border:0;border-right:1px solid #ddd;border-radius:0;padding:30px 32px;background:#fff;box-shadow:none!important}
+.audience-card:last-child {border-right:0}
+.audience-card h3 {font-size:24px;margin:4px 0 18px}
+.audience-card p {font-size:17px;line-height:1.8;color:#555}
+.audience-card small {font-size:15px;color:#555}
+.section-heading h2,.news-heading h2 {font-size:32px}
+.section-heading p,.news-heading p {font-size:18px;line-height:1.8;color:#555}
+.news-item strong {font-size:18px}
+.news-item time {font-size:16px;color:#666}
+.category {font-size:15px;border-radius:0;padding:3px 8px}
+.home-news {padding-top:55px;padding-bottom:45px}
+.newsroom-section {padding-top:40px}
+.newsroom-grid {gap:35px}
+.newsroom-card {border:0;border-top:2px solid #333;border-bottom:1px solid #bbb;border-radius:0;padding:20px 0}
+.newsroom-card h3 {font-size:25px}
+.compact-news {padding:16px 0}
+.compact-news strong {font-size:17px;font-weight:500}
+.compact-news time {font-size:15px;color:#666}
+.public-feature {gap:45px;border-top:1px solid #ddd;padding-top:45px}
+.public-feature>img {border-radius:0;height:320px}
+.public-feature h2 {font-size:32px}
+.public-feature p {font-size:18px;color:#555}
+.public-feature .section-links a {font-size:17px;padding:8px 14px}
+.business-section {background:#f6f6f6}
+.business-card {border-radius:0;border-color:#ddd;padding:30px;box-shadow:none}
+.business-card h3 {font-size:24px}
+.business-card p {font-size:17px;color:#555}
+.partner-banner {border-radius:0;box-shadow:none;background:#3e4a57}
+.partner-banner h2 {font-size:29px}
+.partner-banner p {font-size:18px}
+.sub-hero {background:#f4f4f4;border-bottom:1px solid #ddd;padding:30px 0 34px}
+.sub-hero h1 {font-size:38px;color:#222;margin-bottom:12px}
+.sub-hero p {font-size:19px;color:#555}
+.breadcrumb {font-size:15px;color:#666}
+.content-section {padding-top:45px;padding-bottom:75px}
+.service-layout {grid-template-columns:245px minmax(0,1fr);gap:55px}
+.side-heading {font-size:28px;color:#222}
+.side-directory summary {font-size:19px;padding:5px 0}
+.side-directory details a {font-size:17px;line-height:1.7;padding:11px 10px}
+.side-directory .selected {background:#f9f1f3;color:var(--red)}
+.service-article h2 {font-size:32px;border-bottom:2px solid #333;padding-bottom:23px;margin-top:0}
+.service-article .article-lead {font-size:21px;color:#333;line-height:1.85;background:#f7f7f7;padding:24px;border:1px solid #ddd}
+.service-article h3 {font-size:25px;border-left:4px solid #555;padding-left:13px;margin-bottom:23px}
+.service-article p {font-size:18px;color:#333;line-height:1.95}
+.service-article>section {margin-top:38px}
+table {font-size:17px;border-top:2px solid #555}
+th {font-size:17px;padding:17px 15px;background:#f7f7f7;color:#333}
+td {font-size:17px;padding:18px 15px;color:#444;line-height:1.85}
+tbody th {text-align:left;min-width:160px;width:24%;font-weight:600}
+.table-title {font-size:18px;font-weight:500;color:#222}
+.table-sub {font-size:15px}
+.table-wrap {border-radius:0;border:0;border-bottom:1px solid #bbb}
+.service-article td {white-space:normal}
+.notice-detail h2 {font-size:31px}
+.article-body {font-size:18px;line-height:2;color:#333;padding-top:30px;padding-bottom:30px}
+.notice-detail>.muted {font-size:16px}
+.list-tools p {font-size:18px}
+input,select {font-size:17px;min-height:46px;border-radius:0!important}
+textarea {font-size:17px!important;border-radius:0!important}
+.search-form input {font-size:17px}
+.search-form select {font-size:17px}
+.section-links a {font-size:17px;border-radius:0;padding:12px 19px}
+.section-links .selected {background:#515b66;border-color:#515b66}
+.info-box {border-radius:0;background:#f8f8f8;border:1px solid #ddd;padding:25px}
+.info-box h3 {font-size:23px}
+.info-box p {font-size:17px;color:#555}
+.directory-grid {gap:35px}
+.directory-card {padding:0;border:0;border-radius:0}
+.directory-card h3 {font-size:24px;border-bottom:2px solid #555}
+.directory-card li a {font-size:18px;border-bottom:1px solid #eee;padding:12px 4px}
+.offer-grid {gap:30px}
+.offer-card {border:1px solid #ccc;border-radius:0;box-shadow:none!important}
+.offer-image {height:220px}
+.offer-image>span {font-size:16px;border-radius:0}
+.offer-copy h3 {font-size:23px}
+.offer-copy p,.offer-copy>small {font-size:17px;color:#555}
+.offer-copy>strong {font-size:24px}
+.offer-copy strong small {font-size:15px}
+.catalog-notice {font-size:16px;padding:15px 18px;background:#f7f7f7;border:1px solid #ddd;color:#555}
+.offer-detail h2 {font-size:31px}
+.offer-hero {border-radius:0}
+.booking-panel {border-radius:0;background:#f8f8f8}
+.booking-panel h3 {font-size:25px}
+.booking-panel p {font-size:17px;color:#555}
+.price small {font-size:15px}
+.content-source {font-size:14px!important;color:#777!important}
+.stat-card,.panel,.support-panel,.login-card,.resource-card,.facility-card {border-radius:0;box-shadow:none}
+.portal-context {font-size:16px}
+.portal-tabs a {font-size:18px}
+.login-help p,.login-card-title p,.login-intro p {font-size:17px}
+.form-error,.flash {font-size:17px;border-radius:0}
+.site-footer {background:#f5f5f5;border-top:1px solid #ccc;color:#555}
+.footer-links a {font-size:17px;color:#444}
+.footer-bottom p {font-size:16px;color:#666}
+.footer-bottom small {font-size:14px;color:#777}
+.footer-brand strong {color:#444}
+.search-results h3 {font-size:22px}
+.search-results p {font-size:15px}
+.photo-gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px}
+.photo-gallery figure {margin:0;border:1px solid #ddd}
+.photo-gallery img {width:100%;height:220px;object-fit:cover;display:block}
+.photo-gallery figcaption {padding:13px 15px;font-size:17px}
+.faq-list summary {font-size:20px}
+.faq-list p {font-size:18px}
+@media(max-width:1300px) {
+ #main-nav {gap:18px}
+ .nav-group>summary {font-size:17px}
+ .brand strong {font-size:25px}
+ .header-inner {gap:20px}
+}
+@media(max-width:1050px) {
+ #main-nav {gap:12px}
+ .nav-group>summary {font-size:16px}
+ .brand strong {font-size:23px}
+ .brand small {font-size:8px}
+ .container {width:calc(100% - 44px)}
+ .header-inner {gap:15px}
+ .brand-symbol {width:34px}
+}
+@media(max-width:900px) and (min-width:801px) {
+ .nav-group>summary {font-size:14px}
+ #main-nav {gap:10px}
+ .brand strong {font-size:20px}
+ .brand-symbol {display:none}
+}
+@media(max-width:800px) {
+ body {font-size:17px}
+ .container {width:calc(100% - 36px)}
+ .header-inner {height:82px}
+ #main-nav {top:82px}
+ .nav-group>summary {font-size:19px;padding:15px 8px}
+ .mega-columns {grid-template-columns:1fr}
+ .mega-columns h3 {font-size:20px}
+ .mega-columns a {font-size:17px}
+ .brand strong {font-size:24px}
+ .booking-strip>.container {font-size:16px;gap:24px;min-height:52px}
+ .home-hero-photo .hero-content {height:560px}
+ .home-hero-photo .hero-copy {width:100%;padding-top:27px}
+ .hero-copy h1 {font-size:36px;line-height:1.5;margin-bottom:16px}
+ .hero-copy>p {font-size:17px;line-height:1.8;margin-bottom:18px}
+ .home-hero-photo .hero-art {top:280px;height:280px}
+ .quick-title strong {font-size:21px}
+ .quick-services>a {font-size:15px}
+ .audience-card {border:0;border-bottom:1px solid #ddd;padding:25px 5px}
+ .audience-card:last-child {border-bottom:0}
+ .audience-card h3 {font-size:24px}
+ .section-heading h2,.news-heading h2 {font-size:28px}
+ .service-layout {grid-template-columns:1fr;gap:0}
+ .sub-hero h1 {font-size:31px}
+ .sub-hero p {font-size:17px}
+ .service-article h2 {font-size:28px}
+ .service-article .article-lead {font-size:19px;padding:20px}
+ .service-article p {font-size:17px}
+ .service-article h3 {font-size:23px}
+ th,td {font-size:16px;padding:15px 12px}
+ tbody th {min-width:110px}
+ .table-title {font-size:17px}
+ .section-links a {font-size:16px}
+ .photo-gallery {grid-template-columns:1fr}
+ .offer-copy h3 {font-size:23px}
+ .site-footer .footer-bottom {gap:25px}
+ .utility .container {gap:14px;font-size:13px}
+}
+.dataset-section {margin:35px 0}
+.dataset-section h3 {font-size:25px;border-left:4px solid #555;padding-left:12px}
+.dataset-table {margin-bottom:25px}
+.dataset-table td,.dataset-table th {white-space:nowrap}

@@ -1,59 +1,12 @@
 <?php
-declare(strict_types=1);
-
-$facilities = [
-    ['name' => '제1터미널', 'description' => '터미널 조명 및 안내표지 관리'],
-    ['name' => '제2터미널', 'description' => '편의시설 및 공용공간 유지보수'],
-    ['name' => '일반시설', 'description' => '공항 부대시설 점검 및 보수'],
-];
+require_once dirname(__DIR__).'/app/views/layout.php';
+$notices=query('SELECT * FROM notices ORDER BY is_pinned DESC,published_at DESC LIMIT 4')->fetchAll();
+page_header('여행과 일상을 잇는 공항');
 ?>
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>가상 공항시설공사</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
-    <div class="notice-banner">
-        가상 공항시설공사 협력업무 서비스 안내
-    </div>
-
-    <header class="site-header">
-        <h1>가상 공항시설공사</h1>
-        <nav>
-            <a href="/">기관소개</a>
-            <a href="#facilities">시설안내</a>
-            <a href="/portal/">업무지원</a>
-            <a href="#notices">공지사항</a>
-            <a href="#footer">이용안내</a>
-        </nav>
-    </header>
-
-    <main>
-        <section class="hero">
-            <h2>안전하고 편리한 공항시설을 위한 협력</h2>
-            <p>시설 점검과 유지보수 업무를 통합 관리합니다.</p>
-        </section>
-
-        <section id="facilities" class="facility-grid">
-            <?php foreach ($facilities as $facility): ?>
-                <article class="facility-card">
-                    <h3><?= htmlspecialchars($facility['name'], ENT_QUOTES, 'UTF-8') ?></h3>
-                    <p><?= htmlspecialchars($facility['description'], ENT_QUOTES, 'UTF-8') ?></p>
-                </article>
-            <?php endforeach; ?>
-        </section>
-
-        <section id="notices" class="notices">
-            <h2>공지사항</h2>
-            <p>시설관리 협력업무 포털을 준비하고 있습니다.</p>
-        </section>
-    </main>
-
-    <footer id="footer">
-        <p>본 홈페이지는 정보보안 교육을 위한 가상 서비스입니다.</p>
-    </footer>
-</body>
-</html>
+<main id="main">
+<section class="home-hero home-hero-photo"><div class="container hero-content"><div class="hero-copy"><span class="eyebrow">YOUR JOURNEY, OUR TOMORROW</span><h1>여행의 시작,<br>더 가까운 일상.</h1><p>떠나는 설렘부터 돌아오는 편안함까지.<br>하늘공항공사가 여러분의 여정을 함께합니다.</p><a class="button" href="/airport.php">공항이용 안내 바로가기 <?=icon('arrow',20)?></a><div class="hero-caption"><span class="line"></span>여행과 지역을 잇는 열린 공항 <strong>HANEUL</strong></div></div><img class="hero-art" src="/assets/images/airport-hero.png" alt="터미널과 관제탑, 항공기가 어우러진 가상의 공항 풍경"><div class="hero-note"><span class="note-dot"></span><div><small>SAFETY &amp; PARTNERSHIP</small><strong>모두를 위한 편안한 공항</strong></div><?=icon('shield',30)?></div></div></section>
+<section class="quick-services container" aria-label="자주 찾는 서비스"><div class="quick-title"><small>QUICK SERVICE</small><strong>자주 찾는 서비스</strong></div><?php foreach([['/airport.php#flights','plane','출발·도착'],['/airport.php#parking','clock','교통·주차'],['/customer/','user','고객의 소리'],['/information.php','file','입찰·채용'],['/portal/','building','업무지원']] as $s):?><a href="<?=$s[0]?>"><span class="quick-icon"><?=icon($s[1],28)?></span><span><?=$s[2]?></span></a><?php endforeach;?></section>
+<section class="container audience-section"><div class="section-heading"><div><span class="eyebrow">HANEUL FOR EVERYONE</span><h2>어떤 일로 찾아오셨나요?</h2></div><a class="inline-link" href="/resources.php">누리집 이용안내 →</a></div><div class="audience-grid"><a class="audience-card" href="/airport.php"><span class="audience-number">01 / TRAVELERS</span><h3>공항을 이용하는 여러분</h3><p>운항 예시와 교통·주차, 편의시설을 확인하고 여행을 준비하세요.</p><span class="inline-link">공항이용 안내 →</span></a><a class="audience-card" href="/portal/"><span class="audience-number">02 / PARTNERS</span><h3>함께 일하는 협력업체</h3><p>공개 입찰을 확인하고, 계약 후 배정된 작업과 보고서를 처리하세요.</p><span class="inline-link">협력업무 포털 →</span></a><a class="audience-card" href="/portal/"><span class="audience-number">03 / STAFF</span><h3>공항의 일상을 잇는 직원</h3><p>담당 부서의 작업을 검토하고 이용자의 목소리에 답변하세요.</p><span class="inline-link">직원 업무공간 →</span></a></div></section><section class="home-news container"><div class="news-heading"><span class="eyebrow">HANEUL NEWS</span><h2>알림과 소식</h2><p>공항의 일상과<br>새로운 소식을 확인하세요.</p><a class="inline-link" href="/notices.php">전체 소식 보기 <?=icon('arrow',18)?></a></div><div class="news-list"><?php foreach($notices as $n):?><a class="news-item" href="/notices.php?id=<?=$n['id']?>"><span class="category"><?=e($n['category'])?></span><strong><?=e($n['title'])?></strong><time datetime="<?=e(substr($n['published_at'],0,10))?>"><?=e(str_replace('-','.',substr($n['published_at'],0,10)))?></time><span class="news-plus">+</span></a><?php endforeach;?></div></section>
+<section class="container newsroom-section"><div class="section-heading"><div><span class="eyebrow">NEWSROOM & OPEN INFORMATION</span><h2>공항의 변화, 열린 소식</h2></div><a class="inline-link" href="/search.php">통합검색 →</a></div><div class="newsroom-grid"><?php foreach(['보도자료','채용','입찰'] as $category): $items=query('SELECT id,title,published_on FROM public_posts WHERE category=? ORDER BY published_on DESC,id DESC LIMIT 4',[$category])->fetchAll();?><section class="newsroom-card"><div class="panel-heading"><h3><?=e($category)?></h3><a href="/information.php?category=<?=urlencode($category)?>" aria-label="<?=e($category)?> 전체 보기">+</a></div><?php foreach($items as $item):?><a class="compact-news" href="/information.php?id=<?=$item['id']?>"><strong><?=e($item['title'])?></strong><time><?=e($item['published_on'])?></time></a><?php endforeach;?></section><?php endforeach;?></div></section><section class="public-feature container"><img src="/assets/images/airport-interior.png" alt="AI로 생성한 가상 공항의 편안한 여객 공간" loading="lazy"><div><span class="eyebrow">A BETTER AIRPORT FOR EVERYONE</span><h2>여행을 넘어,<br>지역과 미래를 잇습니다.</h2><p>안전하고 편리한 공항, 함께 성장하는 지역사회.<br>하늘공항공사의 환경·사회·책임경영을 만나보세요.</p><div class="section-links"><a href="/section.php?id=esg">ESG 경영</a><a href="/data.php">공공데이터</a><a href="/section.php?id=management">열린경영</a></div></div></section><section class="business-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">OUR RESPONSIBILITY</span><h2>공항의 일상을 지키는 일</h2></div><a class="inline-link" href="/facilities.php">시설·사업 안내 <?=icon('arrow',18)?></a></div><div class="business-grid"><?php foreach([['01','building','시설의 가치를 높입니다','터미널과 공용공간의 체계적인 점검으로 쾌적한 이용환경을 만듭니다.'],['02','shield','안전을 기준으로 일합니다','점검부터 보완, 승인까지 업무 이력을 연결해 안전의 빈틈을 줄입니다.'],['03','user','협력의 내일을 엽니다','공사와 협력업체가 같은 흐름에서 소통하며 더 나은 서비스를 만듭니다.']] as $b):?><article class="business-card"><span class="business-number"><?=$b[0]?></span><?=icon($b[1],36)?><h3><?=$b[2]?></h3><p><?=$b[3]?></p></article><?php endforeach;?></div></div></section>
+<section class="partner-banner container"><div><span class="eyebrow">CUSTOMER VOICE</span><h2>여러분의 목소리가 공항을 바꿉니다.</h2><p>이용 중 궁금한 점과 불편했던 점을 남겨 주세요. 담당 부서가 확인하고 답변합니다.</p></div><a class="button button-light" href="/customer/">고객의 소리 <?=icon('arrow',18)?></a></section>
+</main><?php page_footer(); ?>
