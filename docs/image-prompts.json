@@ -1,0 +1,36 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-10-27",
+  "assets": [
+    {
+      "path": "public/assets/images/airport-hero.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: wide website hero photograph for a fictional Korean regional public airport called Haneul. Create an original premium architectural photograph of a modern glass airport terminal and a slender control tower in the distance, one unbranded white passenger aircraft near a gate, landscaped approach and soft hills. Broad 16:9 horizontal composition. Airport buildings and aircraft occupy the right two thirds; quieter open pale-blue sky and uncluttered foreground on left to support dark overlay headline. Crisp natural morning light, realistic materials, welcoming calm travel mood, blue and warm neutral palette. No real airport likeness, no recognizable airline livery, no corporate marks, no text, no watermark. This is a standalone photo asset, not a website mockup.",
+      "transparent_background": false
+    },
+    {
+      "path": "public/assets/images/airport-interior.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: travel services and airport gallery photograph for fictional Haneul Airport website. Original wide editorial architectural photograph of a spacious modern Korean regional airport public departures hall, warm oak seating, a few tiny anonymous distant travelers, living green plants, double height glass facade with soft daylight, restrained art exhibition wall, comfortable accessible broad walkways, calm welcoming atmosphere, 16:9 composition, realistic high detail. No readable signage, no corporate logos, no airline branding, no existing real airport replication, no text, no watermark. This is a photograph asset, not a webpage.",
+      "transparent_background": false
+    },
+    {
+      "path": "public/assets/images/airport-parking.png",
+      "prompt": "Use case: photorealistic-natural. Wide editorial photo asset for fictional Korean Haneul airport parking guide. Orderly outdoor airport parking forecourt with clear pedestrian paths, a few unbranded compact cars with no readable license plates, green planted islands, terminal glass facade in distance, natural morning light, realistic welcoming architecture. No text, no logos, no real recognizable airport, no watermark. Landscape 16:9.",
+      "transparent_background": false
+    },
+    {
+      "path": "public/assets/images/airport-hotel.png",
+      "prompt": "Use case: photorealistic-natural. Wide hospitality photo asset for fictional airport hotel booking catalog. Warm refined but realistic regional airport hotel guestroom, twin beds with crisp white linen, pale oak furniture, deep blue accent cushions, broad window overlooking distant green hills, soft late morning light, no people, no text, no logos, no watermark. Landscape 16:9.",
+      "transparent_background": false
+    },
+    {
+      "path": "public/assets/images/airport-culture.png",
+      "prompt": "Use case: photorealistic-natural. Wide editorial photograph for fictional Korean regional airport culture events. A bright airport public gallery containing an intimate string quartet on a low wood stage, a small relaxed audience of distant anonymous travelers, plantings, framed abstract landscape artworks and tall glass windows. Warm afternoon light, culturally welcoming, realistic, no visible brand or legible signage, no close-up faces, no watermark. Landscape 16:9.",
+      "transparent_background": false
+    },
+    {
+      "path": "public/assets/images/airport-coast.png",
+      "prompt": "Use case: photorealistic-natural. Wide regional travel photograph for fictional airport tourism catalog. Quiet Korean-inspired coastal walking trail through low pine trees overlooking a turquoise bay, a small unbranded waterfront village in the distance, clear soft autumn daylight, authentic natural travel photography, spacious inviting composition, no text or logos, no identifiable real landmark, no watermark. Landscape 16:9.",
+      "transparent_background": false
+    }
+  ]
+}

@@ -26,3 +26,5 @@
 | `public/assets/images/airport-coast.png` | 지역여행·갤러리 | fictional Korean-inspired pine coastal trail and bay, unbranded village, autumn light, no identifiable landmark, 16:9 |
 
 기존 `airport.svg`와 favicon은 직접 작성한 벡터다. 생성물의 독점성이나 저작권 성립을 이 기록이 보증하지 않는다. 프롬프트 요지는 결과물의 제작 방식·제약을 재현하는 기록이다.
+
+최종 전체 프롬프트: [image-prompts.json](image-prompts.json). 각 결과물은 표의 저장 경로에서 버전관리한다.
