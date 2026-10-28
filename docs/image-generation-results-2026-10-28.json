@@ -1,0 +1,147 @@
+{
+  "title": "하늘공항공사 이미지 제작 실측 기록",
+  "created_on": "2026-10-28",
+  "timezone": "Asia/Seoul",
+  "tool": "built-in image_gen",
+  "model": "not reported by tool",
+  "reference_asset": "public/assets/images/airport-interior.png",
+  "reference_role": "AI 생성 기존 이미지의 소재·채광·색감 참조, 편집 대상 아님",
+  "transparent_background": false,
+  "records": [
+    {
+      "id": "N01",
+      "accepted": true,
+      "prompt": "Create a NEW standalone photograph for the fictional Haneul Airport Corporation website. The attached existing airport hall image is a REFERENCE for daylight, pale oak, neutral stone, and restrained architecture only; do not edit or reproduce its exact floor plan. Use case: photorealistic-natural. Show a newly improved family rest area on the second floor of a fictional regional airport's public terminal. Include pale oak modular seats, one low round family table, clear unobstructed circulation on the right, a modest empty stroller waiting bay and one leafy planter. Keep the room empty of people so its practical layout is clear. View from a public doorway at normal eye height. Calm everyday public facility, not a luxury hotel. Natural materials, straight architectural verticals, believable scale. Landscape 16:9 composition, seating and table inside central 70 percent so a 4:3 crop still works. No letters, numbers, logos, readable signs, watermarks, UI, frames, collage, embedded headlines or fake text. The site will add all names and descriptions as HTML. This is a fictional completion illustration, not a real photograph or before/after record.",
+      "generated_file_path": "/Users/iseunghyeon/.codex/generated_images/01a17c61-9225-7193-8b9d-0da396c77090/exec-9a6665db-3d69-45b8-bba2-6dee6db5b0dc.png",
+      "reference_images": [
+        "public/assets/images/airport-interior.png"
+      ],
+      "visual_qa": {
+        "original_viewed": true,
+        "mobile_variant_viewed": true,
+        "checks": "좌석·원형테이블·유모차 구역, 공용 통로·모바일 크롭 확인"
+      },
+      "derivatives_method": "sharp로 웹 전송용 크기·형식 변환. 원본 구도/내용의 생성·수정은 built-in image_gen 사용.",
+      "source_path": "docs/media-sources/2026-10-28/n01-haneul-family-lounge-v1.png",
+      "source_dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "source_bytes": 2303034,
+      "source_sha256": "9af3b3fcebb0a4f7d67c721b6f4902fb70ecd4deaa32d82137d411d2cf3af054",
+      "variants": [
+        {
+          "path": "public/assets/images/haneul-family-lounge-v1.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 112272,
+          "sha256": "6c8b4a72731c10a0410df66a3d6285139054b66c6d9d7e82e5140e00cd1b1e77"
+        },
+        {
+          "path": "public/assets/images/haneul-family-lounge-v1-card.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 32126,
+          "sha256": "c1a2b275c1036fb3a08199cc593dde33be13f2efb82eaf92107d2624c3d1c068"
+        },
+        {
+          "path": "public/assets/images/haneul-family-lounge-v1-mobile.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 64488,
+          "sha256": "03cd05529327cd1628133c78322d787d45fb92dcd237dac52d16ba4f03f9a0a3"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "accepted": true,
+      "prompt": "Create a NEW standalone editorial photograph for the fictional Haneul Airport Corporation training website. The attached airport hall image is a REFERENCE for neutral stone, pale oak and daylight only, not an edit target or an exact room plan. Use case: photorealistic-natural. Make an empty practical eight-seat meeting room A in the fictional airport support center: one rectangular pale oak table, exactly eight simple chairs arranged clearly as three on each long side and one at each short end, a blank wall display, soft natural light and an uncluttered side aisle. A modest useful public facility, no luxury boardroom or restricted operations center. View from an open doorway with straight architectural verticals and realistic proportions. Keep all chair positions legible and table centered. Landscape 16:9 with the table in the central 70 percent, suitable for mobile 4:3 crop. No people, letters, numbers, logos, signage, readable screen content, watermarks, UI, borders, collages or embedded text. The site will add capacity and booking information as HTML.",
+      "generated_file_path": "/Users/iseunghyeon/.codex/generated_images/01a17c61-9225-7193-8b9d-0da396c77090/exec-d4057423-5b37-48c9-b730-f7a505d1fe03.png",
+      "reference_images": [
+        "public/assets/images/airport-interior.png"
+      ],
+      "visual_qa": {
+        "original_viewed": true,
+        "mobile_variant_viewed": true,
+        "checks": "8개 의자(좌3·우3·양끝2), 빈 화면·가독문구 없음, 회의실 용도·모바일 크롭 확인"
+      },
+      "derivatives_method": "sharp로 웹 전송용 크기·형식 변환. 원본 구도/내용의 생성·수정은 built-in image_gen 사용.",
+      "source_path": "docs/media-sources/2026-10-28/n03-haneul-meeting-a-v1.png",
+      "source_dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "source_bytes": 2212391,
+      "source_sha256": "0c1ff893162c1b1ca10b84be20d927c66d4c770fc046ded9e622855a806610dc",
+      "variants": [
+        {
+          "path": "public/assets/images/haneul-meeting-a-v1.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 85680,
+          "sha256": "545b0828d9426a58b55904ee8583b6a7509476fd77e966ccdeac52e748698fae"
+        },
+        {
+          "path": "public/assets/images/haneul-meeting-a-v1-card.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 22988,
+          "sha256": "98958b0788a9c15c0eaf83e131b8336a823cf45bf7393a3c41e50abf36e19636"
+        },
+        {
+          "path": "public/assets/images/haneul-meeting-a-v1-mobile.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 54944,
+          "sha256": "df763e42283c6225537b47aeeb529115f2213cacd29116dde554d9a3527bdb13"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "accepted": true,
+      "prompt": "Create a NEW standalone editorial photograph for the fictional Haneul Airport Corporation training website. The attached airport hall image is a REFERENCE for pale oak, neutral stone and soft daylight only; create a distinct small public education classroom. Use case: photorealistic-natural. Show one fictional adult instructor and a small group of children in a children's airport service learning workshop. From a respectful middle distance, show an unlabeled large toy airplane and simple tactile learning pieces on a low central table. Instructor explains a public airport service concept while children observe or gently handle the toy; natural physically believable hands and interactions, no close-up portrait. Keep the setting functional, modest and calm with clear circulation, not a promotional theatrical set. No airside access, real control panels, identifiable people, personal paperwork or security equipment. Landscape 16:9, group and table centered in central 70 percent for 4:3 mobile crop. No letters, numbers, logos, readable signs, badges, watermarks, UI, frames, collage or embedded headline. All program names, dates and notices are HTML outside the image.",
+      "generated_file_path": "/Users/iseunghyeon/.codex/generated_images/01a17c61-9225-7193-8b9d-0da396c77090/exec-dbf769af-db90-409f-8fd0-195d82838559.png",
+      "reference_images": [
+        "public/assets/images/airport-interior.png"
+      ],
+      "visual_qa": {
+        "original_viewed": true,
+        "mobile_variant_viewed": true,
+        "checks": "강사1·어린이4·모형 비행기 체험, 얼굴·손·모바일 크롭 확인"
+      },
+      "derivatives_method": "sharp로 웹 전송용 크기·형식 변환. 원본 구도/내용의 생성·수정은 built-in image_gen 사용.",
+      "source_path": "docs/media-sources/2026-10-28/n02-haneul-airport-classroom-v1.png",
+      "source_dimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "source_bytes": 2201772,
+      "source_sha256": "cbebed311e4e33d17273bd9abf7c292581f5be6ee2fd188707c00775c79b5692",
+      "variants": [
+        {
+          "path": "public/assets/images/haneul-airport-classroom-v1.webp",
+          "width": 1280,
+          "height": 720,
+          "bytes": 112180,
+          "sha256": "caf36feb5c86a5aed2099ba129bd081d56b9af148406abdd8928582ba069d741"
+        },
+        {
+          "path": "public/assets/images/haneul-airport-classroom-v1-card.webp",
+          "width": 640,
+          "height": 360,
+          "bytes": 38200,
+          "sha256": "c9edddef36f9d10accef8e75c6daa73c6b9252d66cc3a11eca2580d4b7e299a4"
+        },
+        {
+          "path": "public/assets/images/haneul-airport-classroom-v1-mobile.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 58992,
+          "sha256": "8e4ff564c896217b9a7feda7ab25ffa6e489fdf4cfed9a2a2a77819afa14a623"
+        }
+      ]
+    }
+  ]
+}

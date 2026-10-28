@@ -3,9 +3,15 @@ require_once dirname(__DIR__,2).'/app/customer.php';
 if($_SERVER['REQUEST_METHOD']!=='POST') { header('Allow: POST'); abort_page(405,'지원하지 않는 요청입니다','문의 화면에서 등록해 주세요.'); }
 $u=customer_user(); check_csrf(); $action=(string)($_POST['action']??'');
 if($action==='create' && $u['role']==='VISITOR') {
-    $category=limited_text($_POST['category']??'',40); $title=limited_text($_POST['title']??'',200); $body=limited_text($_POST['body']??'',5000);
+    $values=ticket_form_values($_POST); $errors=ticket_form_errors($values);
+    if($errors) {
+        http_response_code(422);
+        $ticketFormState=['values'=>$values,'errors'=>$errors];
+        $_GET=['new'=>'1'];
+        require APP_ROOT.'/public/customer/tickets.php'; exit;
+    }
+    ['category'=>$category,'title'=>$title,'body'=>$body]=$values;
     $department=ticket_categories()[$category]??null;
-    if(!$department || $title==='' || $body==='') { abort_page(422,'입력 내용을 확인해 주세요','문의 분야, 제목과 내용을 입력해 주세요.'); }
     query('INSERT INTO customer_tickets(user_id,department_id,category,title,body) VALUES(?,?,?,?,?)',[$u['id'],$department,$category,$title,$body]);
     $id=(int)db()->lastInsertId();
     audit('ticket_create','success',['object_type'=>'ticket','object_id'=>$id,'department_id'=>$department,'to_status'=>'RECEIVED','http_status'=>303]);

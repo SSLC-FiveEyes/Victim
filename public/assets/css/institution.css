@@ -43,6 +43,15 @@ h1,h2,h3 {letter-spacing:-.035em}
 .audience-card h3 {font-size:24px;margin:4px 0 18px}
 .audience-card p {font-size:17px;line-height:1.8;color:#555}
 .audience-card small {font-size:15px;color:#555}
+.home-discover {padding-top:55px}
+.home-discover-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.home-discover-grid>a {display:block;border:1px solid #ddd;background:#fff;color:inherit;text-decoration:none}
+.home-discover-grid img {display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.home-discover-grid>a>div {padding:24px 28px 28px}
+.home-discover-grid h3 {font-size:24px;margin:12px 0 6px}
+.home-discover-grid p {font-size:17px;color:#555;margin:0 0 14px}
+.home-discover>.muted {font-size:14px}
+@media(max-width:700px) {.home-discover-grid {grid-template-columns:1fr}}
 .section-heading h2,.news-heading h2 {font-size:32px}
 .section-heading p,.news-heading p {font-size:18px;line-height:1.8;color:#555}
 .news-item strong {font-size:18px}
@@ -119,6 +128,11 @@ textarea {font-size:17px!important;border-radius:0!important}
 .catalog-notice {font-size:16px;padding:15px 18px;background:#f7f7f7;border:1px solid #ddd;color:#555}
 .offer-detail h2 {font-size:31px}
 .offer-hero {border-radius:0}
+.offer-hero.site-media {display:block;overflow:hidden}
+.offer-hero .site-media-image {display:block;width:100%;height:100%;object-fit:cover}
+.offer-image .site-media {display:block;width:100%;height:100%}
+.offer-detail > div, .booking-panel {min-width:0}
+@media(max-width:800px) {.offer-detail {grid-template-columns:minmax(0,1fr)}}
 .booking-panel {border-radius:0;background:#f8f8f8}
 .booking-panel h3 {font-size:25px}
 .booking-panel p {font-size:17px;color:#555}

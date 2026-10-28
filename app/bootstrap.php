@@ -41,15 +41,32 @@ function user(): ?array {
     if (array_key_exists('app_user', $GLOBALS)) { return $GLOBALS['app_user']; }
     $id = current_user_id();
     $u = $id ? query('SELECT u.*, d.name department_name, c.name company_name, c.contract_status FROM users u LEFT JOIN departments d ON d.id=u.department_id LEFT JOIN companies c ON c.id=u.company_id WHERE u.id=?', [$id])->fetch() : false;
+    if ($u && (!is_string($_SESSION['credential_stamp'] ?? null) || !hash_equals(hash('sha256', $u['password_hash']), $_SESSION['credential_stamp']))) {
+        $_SESSION = []; session_regenerate_id(true); $u = false;
+    }
     if ($u && ($u['account_status'] === 'DISABLED' || ($u['role'] === 'CONTRACTOR' && $u['contract_status'] !== 'ACTIVE'))) {
         $_SESSION = []; $u = false;
     }
     $GLOBALS['app_user'] = $u ?: null;
     return $GLOBALS['app_user'];
 }
+/** Only local application pages can be used as a post-login destination. */
+function safe_login_return(mixed $value): ?string {
+    if (!is_string($value) || strlen($value)>2048 || preg_match('/[\x00-\x20\x7f\\\\]/', $value)) { return null; }
+    $parts = parse_url($value);
+    if ($parts===false || isset($parts['scheme']) || isset($parts['host']) || isset($parts['fragment'])) { return null; }
+    $path = $parts['path'] ?? '';
+    if (!preg_match('~^/(?:account|customer|portal|reservations)/[A-Za-z0-9_./-]*$~D', $path) || str_contains($path,'..') || str_contains($path,'//')) { return null; }
+    return $value;
+}
 function login_required(): array {
     $u = user();
-    if (!$u) { header('Location: /login.php', true, 302); exit; }
+    if (!$u) {
+        if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && ($next=safe_login_return($_SERVER['REQUEST_URI'] ?? null))) {
+            start_app_session(); $_SESSION['login_return_to']=$next;
+        }
+        header('Location: /login.php', true, 302); exit;
+    }
     return $u;
 }
 function service_id(): string {
@@ -81,7 +98,13 @@ function redirect_to(string $path, string $message = ''): never {
 }
 function abort_page(int $code, string $title, string $message): never {
     http_response_code($code); require_once __DIR__ . '/views/layout.php';
-    page_header($title); echo '<main class="container error-page"><span class="eyebrow">' . $code . '</span><h1>' . e($title) . '</h1><p>' . e($message) . '</p><a class="button" href="/portal/">업무지원으로 돌아가기</a></main>'; page_footer(); exit;
+    $path = $_SERVER['SCRIPT_NAME'] ?? '';
+    $target = str_starts_with($path, '/reservations/') ? ['/reservations/','통합예약으로 이동'] :
+        (str_starts_with($path, '/customer/') || str_starts_with($path, '/account/') ? ['/customer/','고객참여로 이동'] :
+        (str_starts_with($path, '/portal/') || str_starts_with($path, '/legacy/') ? ['/portal/','업무지원으로 이동'] : ['/','홈으로 이동']));
+    page_header($title); echo '<main class="container error-page"><span class="eyebrow">' . $code . '</span><h1>' . e($title) . '</h1><p>' . e($message) . '</p><a class="button" href="' . e($target[0]) . '">' . e($target[1]) . '</a>';
+    if ($target[0] !== '/') { echo ' <a class="button button-outline" href="/">홈으로 이동</a>'; }
+    echo '</main>'; page_footer(); exit;
 }
 function job(int $id): array|false {
     return query('SELECT j.*, f.name facility_name, f.department_id, d.name department_name, (SELECT c.name FROM job_assignments a JOIN companies c ON c.id=a.company_id WHERE a.job_id=j.id AND a.is_active=1 ORDER BY a.id DESC LIMIT 1) company_name FROM jobs j JOIN facilities f ON f.id=j.facility_id JOIN departments d ON d.id=f.department_id WHERE j.id=?', [$id])->fetch();
