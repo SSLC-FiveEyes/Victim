@@ -14,6 +14,10 @@ node_modules/
 
 public/uploads/
 storage/documents/
+storage/public-content/
+storage/public-post-files/
+storage/public-videos/
+storage/backups/
 storage/logs/
 storage/sessions/
 __pycache__/

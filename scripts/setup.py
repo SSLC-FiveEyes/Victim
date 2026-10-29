@@ -13,5 +13,5 @@ if not env.exists():
     print('Created local .env (database passwords are not printed).')
 else:
     print('Keeping existing .env.')
-for directory in ['logs', 'documents', 'sessions']:
+for directory in ['logs', 'documents', 'public-content', 'public-post-files', 'sessions']:
     (root / 'storage' / directory).mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,6 @@
+ALTER TABLE users
+    ADD COLUMN email VARCHAR(254) NULL,
+    ADD COLUMN phone VARCHAR(13) NULL,
+    ADD COLUMN postal_code CHAR(5) NULL,
+    ADD COLUMN address VARCHAR(200) NULL,
+    ADD COLUMN address_detail VARCHAR(100) NULL;

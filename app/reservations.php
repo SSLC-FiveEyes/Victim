@@ -17,7 +17,7 @@ function parking_fee(int $minutes, int $dailyCap=12000, string $vehicleType='sta
     return $vehicleType==='compact'?(int)ceil($fee/2):$fee;
 }
 
-function parking_vehicle_label(string $type): string { return $type==='compact'?'경형 (가상 50% 할인)':'일반 승용차'; }
+function parking_vehicle_label(string $type): string { return $type==='compact'?'경형 (50% 할인)':'일반 승용차'; }
 function parking_zone_for_offer(int $offerId): array|false { return query('SELECT * FROM parking_zones WHERE offer_id=?',[$offerId])->fetch(); }
 
 function parking_period(string $entry, string $exit, string $vehicle): array {
@@ -81,7 +81,7 @@ function parking_create(array $u, int $offerId, string $entry, string $exit, str
         foreach (parking_hours($period['start'],$period['end']) as $hour) {
             query('INSERT INTO parking_slots(zone_id,starts_at,reserved) VALUES(?,?,0) ON DUPLICATE KEY UPDATE reserved=reserved',[$zone['id'],$hour]);
             $used=(int)query('SELECT reserved FROM parking_slots WHERE zone_id=? AND starts_at=? FOR UPDATE',[$zone['id'],$hour])->fetchColumn();
-            if ($used+(int)($legacy[substr($hour,0,10)]??0)>=(int)$zone['capacity']) { throw new ParkingProblem(409,'선택한 시간의 가상 정원이 마감되었습니다','다른 시간 또는 주차구역을 선택해 주세요. 접수 전 전체 기간의 정원을 다시 확인합니다.'); }
+            if ($used+(int)($legacy[substr($hour,0,10)]??0)>=(int)$zone['capacity']) { throw new ParkingProblem(409,'선택한 시간의 신청 수량이 마감되었습니다','다른 시간 또는 주차구역을 선택해 주세요. 접수 전 전체 기간의 신청 수량을 다시 확인합니다.'); }
             query('UPDATE parking_slots SET reserved=reserved+1 WHERE zone_id=? AND starts_at=?',[$zone['id'],$hour]);
         }
         $fee=parking_fee($period['minutes'],(int)$zone['daily_cap'],$vehicle);
@@ -105,7 +105,7 @@ function parking_cancel(array $u, int $id): void {
         query('SELECT id FROM parking_zones WHERE id=? FOR UPDATE',[$initial['zone_id']])->fetch();
         $r=query('SELECT r.status core_status,p.* FROM reservations r JOIN parking_bookings p ON p.reservation_id=r.id WHERE r.id=? FOR UPDATE',[$id])->fetch();
         if ($r['status']!=='CONFIRMED' || $r['core_status']!=='REQUESTED') { throw new ParkingProblem(409,'이미 취소된 신청입니다','목록에서 현재 상태를 확인해 주세요.'); }
-        if (new DateTimeImmutable($r['entry_at'])<=new DateTimeImmutable()) { throw new ParkingProblem(409,'취소 가능한 시간이 지났습니다','가상 주차 신청은 입차 예정 시각 전에 취소할 수 있습니다.'); }
+        if (new DateTimeImmutable($r['entry_at'])<=new DateTimeImmutable()) { throw new ParkingProblem(409,'취소 가능한 시간이 지났습니다','주차 신청은 입차 예정 시각 전에 취소할 수 있습니다.'); }
         foreach (parking_hours(new DateTimeImmutable($r['entry_at']),new DateTimeImmutable($r['exit_at'])) as $hour) {
             if (!query('UPDATE parking_slots SET reserved=reserved-1 WHERE zone_id=? AND starts_at=? AND reserved>0',[$r['zone_id'],$hour])->rowCount()) { throw new RuntimeException('Parking inventory is inconsistent'); }
         }

@@ -1,6 +1,7 @@
 <?php
 require_once dirname(__DIR__).'/app/views/layout.php';
 $id=(int)($_GET['id']??0); $q=limited_text($_GET['q']??'',100);
+if(!$id) { $contentKind='notice'; require __DIR__.'/content.php'; exit; }
 $n=$id?query('SELECT * FROM notices WHERE id=?',[$id])->fetch():null;
 if($id&&!$n) { abort_page(404,'소식을 찾을 수 없습니다','공지사항 목록에서 다시 확인해 주세요.'); }
 page_header('알림·소식','notices'); sub_hero('알림·소식','하늘공항공사의 새로운 소식과 업무 안내를 전해드립니다.','알림·소식');

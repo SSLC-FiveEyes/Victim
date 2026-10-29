@@ -8,7 +8,7 @@ function customer_user(): array {
     }
     return $u;
 }
-function ticket_categories(): array { return ['시설 불편'=>1,'주차·교통'=>2,'이용 문의'=>2]; }
+function ticket_categories(): array { return ['시설 불편'=>1,'주차·교통'=>2,'이용 문의'=>2,'공개자료 문의'=>2]; }
 function ticket_scope(array $u, array $ticket): bool {
     return $u['role']==='STAFF'
         ? (int)$u['department_id']===(int)$ticket['department_id']
@@ -29,7 +29,7 @@ function customer_faqs(): array {
     return [
         ['question'=>'공항 안내를 보려면 회원가입이 필요한가요?','answer'=>'공항이용 안내·공지·입찰·채용·공공데이터는 가입 없이 열람합니다. 일반 회원으로 가입·로그인하면 고객 문의와 가상 신청을 이용할 수 있습니다.','links'=>[['일반 회원가입','/register.php'],['공항이용 안내','/airport.php']]],
         ['question'=>'접수한 문의와 답변은 어디에서 확인하나요?','answer'=>'로그인 후 나의 이용내역에서 나의 고객의 소리로 이동하세요. 제목 또는 HCS 접수번호로 검색하고 접수 완료·답변 완료 상태를 선택할 수 있습니다.','links'=>[['나의 문의·답변','/customer/tickets.php']]],
-        ['question'=>'문의 내용을 다른 이용자도 볼 수 있나요?','answer'=>'문의는 비공개이며 작성자와 현재 담당 부서의 직원만 확인합니다. 다른 이용자·협력업체에는 공개하지 않습니다. 실제 개인정보나 긴급 신고는 입력하지 마세요.'],
+        ['question'=>'문의 내용을 다른 이용자도 볼 수 있나요?','answer'=>'작성할 때 공개 또는 비밀글을 선택할 수 있습니다. 공개 글의 제목·내용과 답변은 누구나 볼 수 있으며, 비밀글은 작성자와 해당 담당 부서만 볼 수 있습니다. 공개 글에는 개인정보를 입력하지 마세요.','links'=>[['고객의 소리 게시판','/customer/board.php']]],
         ['question'=>'문의 접수 후 내용을 고치거나 삭제할 수 있나요?','answer'=>'접수한 내용과 답변은 처리 기록으로 유지하며 현재 직접 수정·삭제 기능은 제공하지 않습니다. 추가 설명은 새 문의에 기존 접수번호를 적어 남겨 주세요.','links'=>[['새 문의 작성','/customer/tickets.php?new=1']]],
         ['question'=>'예약 신청과 결제도 가능한가요?','answer'=>'가상 상품의 신청·본인 내역 조회·취소를 제공합니다. 주차는 입차·출차 시각과 예시 차종을 선택해 가상 접수할 수 있습니다. 실제 항공권 발권·결제·주차면 확보는 이루어지지 않습니다. 공항교실과 회의실은 현재 날짜형 사전 신청입니다.','links'=>[['통합예약','/reservations/'],['나의 신청 내역','/account/reservations.php']]],
         ['question'=>'협력업체 업무는 어디에서 처리하나요?','answer'=>'직원·협력업체는 별도로 발급받은 업무 계정으로 업무지원 포털에 로그인합니다. 일반 회원가입으로 직원·업체 권한이 부여되지는 않습니다.','links'=>[['업무지원 포털','/portal/']]],
@@ -42,6 +42,9 @@ function ticket_form_values(array $input): array {
         $value=is_string($input[$key]??null)?trim($input[$key]):'';
         $values[$key]=mb_substr($value,0,$maximum);
     }
+    // Older clients that do not submit the new field remain private.
+    $values['visibility']=array_key_exists('visibility',$input)
+        ? (is_string($input['visibility'])?$input['visibility']:'') : 'private';
     return $values;
 }
 
@@ -52,6 +55,7 @@ function ticket_form_errors(array $values): array {
     elseif(mb_strlen($values['title'])>200) { $errors['title']='제목은 200자 이내로 작성해 주세요.'; }
     if($values['body']==='') { $errors['body']='문의 내용을 입력해 주세요.'; }
     elseif(mb_strlen($values['body'])>5000) { $errors['body']='문의 내용은 5,000자 이내로 작성해 주세요.'; }
+    if(!in_array($values['visibility']??'private',['private','public'],true)) { $errors['visibility']='공개 여부를 선택해 주세요.'; }
     return $errors;
 }
 

@@ -22,11 +22,10 @@ function render_esg_activities(): void {
         $totals[$key] ??= ['activity'=>$row['activity'], 'unit'=>$row['unit'], 'value'=>0];
         $totals[$key]['value'] += (int)$row['count'];
     }
-    $max = $totals ? max(array_column($totals, 'value')) : 1;
     ?>
     <section class="editorial-section"><h3>1~3분기 활동 기록</h3><p>3개 공항의 같은 활동·같은 단위만 묶었습니다. 자료 갱신일 <?=e($dataset['updated_on'] ?? '확인 중')?> · 모든 값은 합성 자료입니다.</p>
     <?php if (!$rows): ?><p class="info-box">공개 원자료가 준비되면 활동 지표를 표시합니다.</p><?php else: ?>
-    <div class="esg-metrics"><?php foreach ($totals as $metric): ?><article><span><?=e($metric['activity'])?></span><strong><?=number_format($metric['value'])?><small><?=e($metric['unit'])?></small></strong><meter min="0" max="<?=max(1,$max)?>" value="<?=$metric['value']?>"><?=e($metric['value'].' '.$metric['unit'])?></meter></article><?php endforeach; ?></div>
+    <div class="esg-metrics"><?php foreach ($totals as $metric): ?><article><span><?=e($metric['activity'])?></span><strong><?=number_format($metric['value'])?><small><?=e($metric['unit'])?></small></strong></article><?php endforeach; ?></div>
     <details class="editorial-disclosure"><summary>분기별 원자료 <?=count($rows)?>건 보기</summary><div class="table-wrap"><table><caption class="sr-only">2026년 1~3분기 합성 ESG 활동 원자료</caption><thead><tr><th scope="col">분기</th><th scope="col">공항</th><th scope="col">활동</th><th scope="col">기록</th></tr></thead><tbody><?php foreach ($rows as $r): ?><tr><td><?=$r['quarter']?>분기</td><td><?=e($r['airport'])?></td><td><?=e($r['activity'])?></td><td><?=e($r['count'].' '.$r['unit'])?></td></tr><?php endforeach; ?></tbody></table></div></details>
     <?php endif; ?></section>
 <?php }
@@ -34,9 +33,9 @@ function render_esg_activities(): void {
 function render_editorial(array $feature): void {
     ?>
     <div class="editorial-body editorial-<?=e($feature['type'])?>">
-    <div class="editorial-kicker"><span><?=e($feature['group'])?></span><span>가상 기관 서비스</span></div>
+    <div class="editorial-kicker"><span><?=e($feature['group'])?></span><span>하늘공항공사</span></div>
     <h2><?=e($feature['title'])?></h2><p class="article-lead"><?=e($feature['intro'])?></p>
-    <?php if (!empty($feature['hero_asset_id']) && ($picture = editorial_image($feature['hero_asset_id']))): ?><figure class="editorial-hero"><?=$picture?><figcaption>이용 공간을 설명하기 위해 생성한 가상 이미지입니다.</figcaption></figure><?php endif; ?>
+    <?php if (!empty($feature['hero_asset_id']) && ($picture = editorial_image($feature['hero_asset_id']))): ?><figure class="editorial-hero"><?=$picture?><figcaption>이용 공간을 설명하기 위해 AI로 생성한 이미지입니다.</figcaption></figure><?php endif; ?>
     <dl class="editorial-facts"><?php foreach ($feature['facts'] as [$label,$value]): ?><div><dt><?=e($label)?></dt><dd><?=e($value)?></dd></div><?php endforeach; ?></dl>
     <?php if ($feature['type'] === 'facility'): render_family_location(); endif; ?>
     <?php if ($feature['type'] === 'esg'): render_esg_activities(); endif; ?>
@@ -49,6 +48,6 @@ function render_editorial(array $feature): void {
     </section><?php endforeach; ?>
     <?php if (!empty($feature['attachments'])): ?><section class="editorial-section"><h3>공개 첨부자료</h3><ul class="editorial-downloads"><?php foreach ($feature['attachments'] as [$title,$url,$format]): ?><li><a href="<?=e($url)?>" download><?=icon('download',20)?> <?=e($title)?><small><?=e($format)?></small></a></li><?php endforeach; ?></ul><p class="muted">내부 보고서와 업체별 검토자료는 포함하지 않은 자체 작성 합성 자료입니다.</p></section><?php endif; ?>
     <section class="related-links"><h3>이어서 확인하세요</h3><?php foreach ($feature['links'] as [$label,$url]): ?><a class="button button-outline" href="<?=e($url)?>"><?=e($label)?> →</a><?php endforeach; ?></section>
-    <p class="content-source">내용 책임 <?=e($feature['department'])?> · 최종 검토 <?=e($feature['updated_on'])?> · 가상 일정·합성 자료</p>
+    <p class="content-source">내용 책임 <?=e($feature['department'])?> · 최종 검토 <?=e($feature['updated_on'])?></p>
     </div>
 <?php }

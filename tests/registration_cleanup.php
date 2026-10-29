@@ -8,7 +8,7 @@ if (($manifest['suite'] ?? '') !== 'registration-http-v1' || !preg_match('/\A[a-
 }
 $mode = $argv[1] ?? '--cleanup';
 function registration_baseline(): array {
-    $rows = query('SELECT id,username,password_hash,full_name,role,department_id,company_id,account_status,created_at FROM users ORDER BY id')->fetchAll();
+    $rows = query('SELECT id,username,password_hash,full_name,role,department_id,company_id,account_status,created_at,email,phone,postal_code,address,address_detail FROM users ORDER BY id')->fetchAll();
     return array_map(static fn(array $r): array => ['id' => (int)$r['id'], 'fingerprint' => hash('sha256', json_encode($r, JSON_THROW_ON_ERROR))], $rows);
 }
 function registration_counts(): array {
@@ -41,7 +41,7 @@ if ($mode === '--inspect') {
     $candidate = $manifest['password_candidate'] ?? null;
     $users = [];
     foreach ($fixtures as $user) {
-        $users[] = ['id' => (int)$user['id'], 'username' => $user['username'], 'full_name' => $user['full_name'], 'role' => $user['role'], 'department_id' => $user['department_id'], 'company_id' => $user['company_id'], 'account_status' => $user['account_status'], 'password_matches' => is_string($candidate) && password_verify($candidate, $user['password_hash']), 'password_is_plaintext' => is_string($candidate) && hash_equals($candidate, $user['password_hash'])];
+        $users[] = ['id' => (int)$user['id'], 'username' => $user['username'], 'full_name' => $user['full_name'], 'role' => $user['role'], 'department_id' => $user['department_id'], 'company_id' => $user['company_id'], 'account_status' => $user['account_status'], 'contact_matches' => $user['email']==='visitor@haneul.example' && $user['phone']==='010-0000-1234' && $user['postal_code']==='00000' && $user['address']==='가상 하늘시 공항로 10' && $user['address_detail']==='가상 101동', 'password_matches' => is_string($candidate) && password_verify($candidate, $user['password_hash']), 'password_is_plaintext' => is_string($candidate) && hash_equals($candidate, $user['password_hash'])];
     }
     echo json_encode(['users' => $users, 'baseline_preserved' => registration_preserved($manifest['baseline']['users']), 'counts' => registration_counts()], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . PHP_EOL;
     exit;

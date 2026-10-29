@@ -170,7 +170,7 @@ def main():
         fixture = manifest['fixtures'][index]
         return client.request('/register.php', {'csrf': csrf(client.request('/register.php')[1]),
             'username': fixture['username'], 'display_name': fixture['display_names'][0],
-            'password': password, 'password_confirmation': password, 'agree': '1'})
+            'password': password, 'password_confirmation': password, 'question_key': 'imaginary_word', 'question_answer': 'SyntheticAnswer', 'email': 'visitor@haneul.example', 'phone': '010-0000-1234', 'postal_code': '00000', 'address': '가상 하늘시 공항로 10', 'address_detail': '가상 101동', 'agree': '1'})
 
     def issue(client, password):
         return client.request('/account/recovery.php', {'csrf': csrf(client.request('/account/recovery.php')[1]), 'current_password': password})
@@ -203,7 +203,13 @@ def main():
         by_name = {u['username']: u for u in state['users']}
         for fixture in manifest['fixtures']: fixture['id'] = by_name[fixture['username']]['id']
         save()
+        check(all(u['question_exists'] and u['question_answer_hash_valid'] and not u['question_answer_plaintext'] for u in state['users']), 'Signup stores a verifiable one-way answer hash')
+        check(db('--simulate-legacy-member')['baseline_preserved'], 'Prepare a synthetic existing account without a question')
         check(a.login(prefix + '_a', p1)[0] == 303 and b.login(prefix + '_b', pb)[0] == 303, 'Both new visitors can log in')
+        legacy_page=b.request('/account/question.php')
+        check('아직 질문이 설정되지 않았습니다' in legacy_page[1], 'Existing account without a question sees setup')
+        legacy_setup={'csrf':csrf(legacy_page[1]),'current_password':pb,'question_key':'imaginary_word','question_answer':'SyntheticAnswer'}
+        check(b.request('/account/question.php',legacy_setup)[0] == 303, 'Existing account can set a recovery question while authenticated')
 
         stage = 'profile name and privilege boundary'
         check(profile(a, 'display_name', display_name=changed_name, user_id=manifest['fixtures'][1]['id'], role='STAFF', department_id='1')[0] == 303, 'Display-name update targets the authenticated member only')
@@ -215,6 +221,17 @@ def main():
         foreign = csrf(Client(a.base).request('/register.php')[1])
         check(a.request('/account/profile.php', {'action':'display_name','display_name':changed_name,'csrf':foreign})[0] == 403, 'Foreign-session CSRF cannot change a profile')
         check(changed_name in a.request('/account/profile.php')[1], 'Updated display name is visible after reload')
+
+        stage = 'fictional contact and address'
+        updated_contact = {'email':'changed@haneul.example','phone':'010-0000-5678','postal_code':'00000','address':'가상 푸른시 하늘길 20','address_detail':'가상 202호'}
+        check(profile(a, 'contact', **updated_contact)[0] == 303, 'Member updates fictional contact and address')
+        updated_page = a.request('/account/profile.php')[1]
+        check(all(value in updated_page for value in updated_contact.values()), 'Updated contact and address are displayed to owner')
+        check('changed@haneul.example' not in b.request('/account/profile.php')[1], 'Other member cannot see updated fictional contact')
+        check(profile(a, 'contact', **{**updated_contact,'email':'someone@example.com'})[0] == 422, 'Non-example email is rejected')
+        check(profile(a, 'contact', **{**updated_contact,'phone':'010-1234-5678'})[0] == 422, 'Nonfictional phone format is rejected')
+        check(a.request('/account/profile.php', {'action':'contact', **updated_contact})[0] == 403, 'Contact update requires CSRF')
+        check('changed@haneul.example' in a.request('/account/profile.php')[1], 'Rejected update does not overwrite saved fictional contact')
 
         stage = 'inquiry validation and ownership'
         draft_body = 'SYNTHETIC-MEMBER-' + run + ' 실제 개인정보 없는 문의 본문입니다.'
@@ -292,6 +309,37 @@ def main():
         owner = next(u for u in state['users'] if u['username'] == prefix+'_a')
         check(owner['password_matches'] and owner['recovery_used'], 'Recovered password is stored and one-time code is consumed')
         check(b.request('/account/profile.php')[0] == 200, 'Other member session remains valid')
+
+        stage = 'security question setup and recovery'
+        question_answer = '가상답변-' + run
+        keep(question_answer)
+        question_token = csrf(final.request('/account/question.php')[1])
+        change = {'csrf':question_token,'current_password':rejected,'question_key':'imaginary_place','question_answer':question_answer}
+        check(final.request('/account/question.php', change)[0] == 422, 'Question update requires current password')
+        change['current_password'] = p3
+        check(final.request('/account/question.php', {**change, 'csrf':''})[0] == 403, 'Question update requires CSRF')
+        check(final.request('/account/question.php', change)[0] == 303, 'Member changes question and answer')
+        check(question_answer not in final.request('/account/question.php')[1], 'Question answer is not redisplayed')
+        check(final.logout()[0] == 303, 'Question owner logs out before recovery')
+        q = Client(a.base)
+        token = csrf(q.request('/recover-question.php')[1])
+        lookup = q.request('/recover-question.php', {'csrf':token,'action':'find','username':prefix+'_a'})
+        check(lookup[0] == 200 and '기억하는 공항 이름' in lookup[1], 'Stored question is displayed for recovery')
+        reset_fields = {'csrf':csrf(lookup[1]), 'action':'reset', 'username':prefix+'_a', 'question_answer':'wrong-answer', 'new_password':p2, 'new_password_confirmation':p2}
+        response = q.request('/recover-question.php',reset_fields)
+        check(response[0] == 422 and 'wrong-answer' not in response[1] and p2 not in response[1], 'Incorrect answer is rejected without echoing secrets')
+        check(q.request('/recover-question.php', {**reset_fields,'csrf':'','question_answer':question_answer})[0] == 403, 'Question reset requires CSRF')
+        check(q.request('/recover-question.php', {**reset_fields,'question_answer':question_answer})[0] == 303, 'Correct answer resets password')
+        check(Client(a.base).login(prefix+'_a',p3)[0] == 401 and Client(a.base).login(prefix+'_a',p2)[0] == 303, 'Question recovery changes password')
+        check(b.request('/account/profile.php')[0] == 200, 'Question recovery does not affect another member')
+        blocked = Client(a.base)
+        token = csrf(blocked.request('/recover-question.php')[1])
+        bad = {'csrf':token,'action':'reset','username':prefix+'_b','question_answer':'wrong-answer','new_password':p2,'new_password_confirmation':p2}
+        check(all(blocked.request('/recover-question.php',bad)[0] == 422 for _ in range(5)), 'Five invalid answers are rejected')
+        blocked_again = Client(a.base)
+        fresh_csrf=csrf(blocked_again.request('/recover-question.php')[1])
+        check(blocked_again.request('/recover-question.php',{**bad,'csrf':fresh_csrf,'question_answer':'SyntheticAnswer'})[0] == 429, 'Answer attempts stay limited across sessions')
+        check(Client(a.base).login(prefix+'_b',pb)[0] == 303, 'Rate-limited recovery does not change the password')
 
         stage = 'workforce boundaries and leak check'
         demo = os.environ.get('AIRPORT_DEMO_PASSWORD')

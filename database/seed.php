@@ -158,6 +158,7 @@ try {
 
     $stmt->execute([1, 1, 'JOB_APPROVE']);
     $stmt->execute([2, 2, 'JOB_APPROVE']);
+    $stmt->execute([2, 2, 'PUBLIC_CONTENT_MANAGE']);
     $stmt->execute([3, 1, 'JOB_APPROVE']);
     $stmt->execute([3, 3, 'JOB_APPROVE']);
 

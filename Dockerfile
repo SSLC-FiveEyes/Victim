@@ -6,7 +6,7 @@ COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
 COPY docker/php.ini /usr/local/etc/php/conf.d/airport.ini
 WORKDIR /var/www/airport
 COPY . .
-RUN mkdir -p storage/logs storage/documents storage/sessions && chown -R www-data:www-data storage
+RUN mkdir -p storage/logs storage/documents storage/public-content storage/public-post-files storage/sessions && chown -R www-data:www-data storage
 COPY docker/entrypoint.sh /usr/local/bin/airport-entrypoint
 RUN chmod +x /usr/local/bin/airport-entrypoint
 ENTRYPOINT ["airport-entrypoint"]

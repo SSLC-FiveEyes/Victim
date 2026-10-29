@@ -12,7 +12,7 @@ if($action==='create' && $u['role']==='VISITOR') {
     }
     ['category'=>$category,'title'=>$title,'body'=>$body]=$values;
     $department=ticket_categories()[$category]??null;
-    query('INSERT INTO customer_tickets(user_id,department_id,category,title,body) VALUES(?,?,?,?,?)',[$u['id'],$department,$category,$title,$body]);
+    query('INSERT INTO customer_tickets(user_id,department_id,category,title,body,is_public) VALUES(?,?,?,?,?,?)',[$u['id'],$department,$category,$title,$body,$values['visibility']==='public'?1:0]);
     $id=(int)db()->lastInsertId();
     audit('ticket_create','success',['object_type'=>'ticket','object_id'=>$id,'department_id'=>$department,'to_status'=>'RECEIVED','http_status'=>303]);
     redirect_to('/customer/tickets.php?id='.$id,'문의가 접수되었습니다.');

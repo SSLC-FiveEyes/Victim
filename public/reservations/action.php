@@ -2,14 +2,14 @@
 require_once dirname(__DIR__,2).'/app/reservations.php';
 if($_SERVER['REQUEST_METHOD']!=='POST') { header('Allow: POST'); abort_page(405,'지원하지 않는 요청입니다','신청 화면의 버튼을 이용해 주세요.'); }
 $u=login_required(); check_csrf();
-if($u['role']!=='VISITOR') { abort_page(403,'일반 이용자 계정이 필요합니다','일반 이용자 계정으로 가상 신청을 이용해 주세요.'); }
+if($u['role']!=='VISITOR') { abort_page(403,'일반 이용자 계정이 필요합니다','일반 이용자 계정으로 신청을 이용해 주세요.'); }
 $action=(string)($_POST['action']??'');
 if($action==='parking_create') {
     try {
-        if(($_POST['acknowledge']??'')!=='1') { throw new ParkingProblem(422,'가상 신청 안내를 확인해 주세요','실제 주차면 확보·결제가 이루어지지 않는다는 안내에 동의해 주세요.'); }
+        if(($_POST['acknowledge']??'')!=='1') { throw new ParkingProblem(422,'신청 안내를 확인해 주세요','실제 주차면 확보·결제가 이루어지지 않는다는 안내에 동의해 주세요.'); }
         $result=parking_create($u,(int)($_POST['offer_id']??0),(string)($_POST['entry_at']??''),(string)($_POST['exit_at']??''),(string)($_POST['vehicle_type']??''),(string)($_POST['request_key']??''));
         audit('parking_create',$result['duplicate']?'duplicate':'success',['object_type'=>'reservation','object_id'=>$result['id'],'to_status'=>'CONFIRMED','http_status'=>303]);
-        redirect_to('/account/reservations.php?id='.$result['id'],$result['duplicate']?'이미 접수한 신청입니다. 같은 신청을 추가로 만들지 않았습니다.':'가상 주차 신청이 접수되었습니다. 실제 주차면 확보·결제는 발생하지 않습니다.');
+        redirect_to('/account/reservations.php?id='.$result['id'],$result['duplicate']?'이미 접수한 신청입니다. 같은 신청을 추가로 만들지 않았습니다.':'주차 신청을 접수했습니다.');
     } catch(ParkingProblem $ex) {
         audit('parking_create','denied',['object_type'=>'reservation','reason'=>$ex->httpStatus===409?'capacity_or_duplicate':'validation','http_status'=>$ex->httpStatus]);
         abort_page($ex->httpStatus,$ex->heading,$ex->getMessage());
@@ -23,7 +23,7 @@ if($action==='cancel') {
         try { parking_cancel($u,$id); }
         catch(ParkingProblem $ex) { audit('parking_cancel','denied',['object_type'=>'reservation','object_id'=>$id,'reason'=>'state_or_time','http_status'=>$ex->httpStatus]); abort_page($ex->httpStatus,$ex->heading,$ex->getMessage()); }
         audit('parking_cancel','success',['object_type'=>'reservation','object_id'=>$id,'from_status'=>'CONFIRMED','to_status'=>'CANCELLED','http_status'=>303]);
-        redirect_to('/account/reservations.php?id='.$id,'가상 주차 신청을 취소했습니다. 해당 시간의 가상 정원이 반환되었습니다.');
+        redirect_to('/account/reservations.php?id='.$id,'주차 신청을 취소했습니다.');
     }
     if(!query("UPDATE reservations SET status='CANCELLED' WHERE id=? AND user_id=? AND status='REQUESTED'",[$id,$u['id']])->rowCount()) { abort_page(409,'이미 취소된 신청입니다','목록에서 상태를 확인해 주세요.'); }
     audit('reservation_cancel','success',['object_type'=>'reservation','object_id'=>$id,'from_status'=>'REQUESTED','to_status'=>'CANCELLED','http_status'=>303]);
@@ -44,5 +44,5 @@ try {
     if($used+$quantity>(int)$offer['capacity']) { $pdo->rollBack(); abort_page(409,'해당 날짜의 신청이 마감되었습니다','다른 날짜 또는 상품을 선택해 주세요.'); }
     query('INSERT INTO reservations(user_id,offer_id,visit_date,quantity) VALUES(?,?,?,?)',[$u['id'],$offerId,$date,$quantity]); $id=(int)$pdo->lastInsertId(); $pdo->commit();
     audit('reservation_create','success',['object_type'=>'reservation','object_id'=>$id,'to_status'=>'REQUESTED','http_status'=>303]);
-    redirect_to('/account/reservations.php','가상 신청이 접수되었습니다. 실제 예약·결제는 발생하지 않습니다.');
+    redirect_to('/account/reservations.php','신청을 접수했습니다. 실제 예약·결제는 이루어지지 않습니다.');
 } catch(Throwable $e) { if($pdo->inTransaction()) { $pdo->rollBack(); } throw $e; }

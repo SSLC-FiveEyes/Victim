@@ -1,0 +1,622 @@
+[
+  {
+    "slug": "airport-service-categories",
+    "title": "지역공항 서비스 분류",
+    "department": "정보공개지원실",
+    "frequency": "변경 시",
+    "updated_on": "2026-10-29",
+    "description": "누리집 서비스의 분야·대상·이용 범위를 정리한 자체 합성 분류입니다. 실제 발권·결제 또는 현장 서비스 연계를 뜻하지 않습니다.",
+    "fields": {
+      "service_code": "서비스 분류 코드",
+      "category": "서비스 분야",
+      "service_name": "서비스명",
+      "audience": "이용 대상",
+      "path": "관련 경로",
+      "scope": "이용 범위",
+      "basis": "자료 구분"
+    },
+    "rows": [
+      {
+        "service_code": "SVC-01",
+        "category": "운항안내",
+        "service_name": "출발·도착 정보",
+        "audience": "이용자",
+        "path": "/airport.php#flights",
+        "scope": "노선과 시간 예시 조회",
+        "basis": "합성 분류"
+      },
+      {
+        "service_code": "SVC-02",
+        "category": "교통·주차",
+        "service_name": "교통연계 안내",
+        "audience": "이용자",
+        "path": "/data.php?dataset=transport",
+        "scope": "노선과 연계 거점 확인",
+        "basis": "합성 분류"
+      },
+      {
+        "service_code": "SVC-03",
+        "category": "교통·주차",
+        "service_name": "주차 신청",
+        "audience": "회원",
+        "path": "/reservations/?kind=주차",
+        "scope": "시간·차종 선택 및 신청 내역 확인",
+        "basis": "합성 분류"
+      },
+      {
+        "service_code": "SVC-04",
+        "category": "편의시설",
+        "service_name": "공항별 편의시설",
+        "audience": "이용자",
+        "path": "/facilities.php",
+        "scope": "공항별 시설 위치·운영시간 안내",
+        "basis": "합성 분류"
+      },
+      {
+        "service_code": "SVC-05",
+        "category": "이동지원",
+        "service_name": "교통약자 서비스",
+        "audience": "회원",
+        "path": "/reservations/?kind=교통약자",
+        "scope": "이동지원 신청 내역 확인",
+        "basis": "합성 분류"
+      },
+      {
+        "service_code": "SVC-06",
+        "category": "문화활동",
+        "service_name": "공항 문화 프로그램",
+        "audience": "회원",
+        "path": "/reservations/?kind=문화활동",
+        "scope": "프로그램 안내와 신청 내역 확인",
+        "basis": "합성 분류"
+      },
+      {
+        "service_code": "SVC-07",
+        "category": "고객참여",
+        "service_name": "고객의 소리",
+        "audience": "회원",
+        "path": "/customer/board.php",
+        "scope": "공개·비밀 문의와 답변 확인",
+        "basis": "합성 분류"
+      },
+      {
+        "service_code": "SVC-08",
+        "category": "정보공개",
+        "service_name": "공공데이터",
+        "audience": "이용자",
+        "path": "/data.php",
+        "scope": "목록·CSV·JSON 제공 항목 조회",
+        "basis": "합성 분류"
+      },
+      {
+        "service_code": "SVC-09",
+        "category": "업무지원",
+        "service_name": "협력업무 포털",
+        "audience": "업무 계정",
+        "path": "/portal/",
+        "scope": "배정된 업무 및 보고 확인",
+        "basis": "합성 분류"
+      },
+      {
+        "service_code": "SVC-10",
+        "category": "기관소식",
+        "service_name": "공지사항",
+        "audience": "이용자",
+        "path": "/notices.php",
+        "scope": "공항 이용 및 기관 소식 확인",
+        "basis": "합성 분류"
+      }
+    ]
+  },
+  {
+    "slug": "public-resource-codes",
+    "title": "공개자료 분류코드",
+    "department": "정보공개지원실",
+    "frequency": "변경 시",
+    "updated_on": "2026-10-29",
+    "description": "공개 게시물 분야를 찾기 위한 자체 분류 예시입니다. 외부 기관의 공식 분류 체계가 아닙니다.",
+    "fields": {
+      "code": "분류 코드",
+      "category": "분야",
+      "description": "분야 설명",
+      "path": "관련 경로",
+      "basis": "자료 구분"
+    },
+    "rows": [
+      {
+        "code": "PUB-01",
+        "category": "입찰",
+        "description": "공사·용역·물품에 관한 공개 안내",
+        "path": "/information.php?category=입찰",
+        "basis": "누리집 분류 예시"
+      },
+      {
+        "code": "PUB-02",
+        "category": "채용",
+        "description": "채용 및 직무 안내",
+        "path": "/information.php?category=채용",
+        "basis": "누리집 분류 예시"
+      },
+      {
+        "code": "PUB-03",
+        "category": "정보공개",
+        "description": "정보공개 절차 및 공개자료 안내",
+        "path": "/information.php?category=정보공개",
+        "basis": "누리집 분류 예시"
+      },
+      {
+        "code": "PUB-04",
+        "category": "보도자료",
+        "description": "기관 활동과 소식",
+        "path": "/information.php?category=보도자료",
+        "basis": "누리집 분류 예시"
+      },
+      {
+        "code": "PUB-05",
+        "category": "경영공시",
+        "description": "사업 및 경영 정보",
+        "path": "/information.php?category=경영공시",
+        "basis": "누리집 분류 예시"
+      },
+      {
+        "code": "PUB-06",
+        "category": "ESG",
+        "description": "환경·사회·책임경영 자료",
+        "path": "/information.php?category=ESG",
+        "basis": "누리집 분류 예시"
+      },
+      {
+        "code": "PUB-07",
+        "category": "안전알리미",
+        "description": "시설 이용과 안전 안내",
+        "path": "/information.php?category=안전알리미",
+        "basis": "누리집 분류 예시"
+      },
+      {
+        "code": "PUB-08",
+        "category": "공공데이터",
+        "description": "공개 데이터와 제공 형식 안내",
+        "path": "/information.php?category=공공데이터",
+        "basis": "누리집 분류 예시"
+      },
+      {
+        "code": "PUB-09",
+        "category": "사규",
+        "description": "업무 기준과 절차 안내",
+        "path": "/information.php?category=사규",
+        "basis": "누리집 분류 예시"
+      },
+      {
+        "code": "PUB-10",
+        "category": "공지사항",
+        "description": "이용 및 기관 공지",
+        "path": "/notices.php",
+        "basis": "누리집 분류 예시"
+      }
+    ]
+  },
+  {
+    "slug": "customer-inquiry-statistics",
+    "title": "고객 문의 분야별 통계",
+    "department": "정보공개지원실",
+    "frequency": "변경 시",
+    "updated_on": "2026-10-29",
+    "description": "2026년 7~9월 문의 분야별 건수의 독립 합성 예시입니다. 실제 고객 문의나 개인 정보를 조회·집계하지 않았습니다.",
+    "fields": {
+      "month": "기준월",
+      "category": "문의 분야",
+      "synthetic_count": "합성 건수",
+      "unit": "단위",
+      "source": "자료 출처",
+      "basis_date": "작성 기준일"
+    },
+    "rows": [
+      {
+        "month": "2026-07",
+        "category": "시설 불편",
+        "synthetic_count": 10,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "month": "2026-07",
+        "category": "주차·교통",
+        "synthetic_count": 13,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "month": "2026-07",
+        "category": "이용 문의",
+        "synthetic_count": 16,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "month": "2026-07",
+        "category": "공개자료 문의",
+        "synthetic_count": 19,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "month": "2026-08",
+        "category": "시설 불편",
+        "synthetic_count": 14,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "month": "2026-08",
+        "category": "주차·교통",
+        "synthetic_count": 17,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "month": "2026-08",
+        "category": "이용 문의",
+        "synthetic_count": 20,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "month": "2026-08",
+        "category": "공개자료 문의",
+        "synthetic_count": 23,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "month": "2026-09",
+        "category": "시설 불편",
+        "synthetic_count": 18,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "month": "2026-09",
+        "category": "주차·교통",
+        "synthetic_count": 21,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "month": "2026-09",
+        "category": "이용 문의",
+        "synthetic_count": 24,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "month": "2026-09",
+        "category": "공개자료 문의",
+        "synthetic_count": 27,
+        "unit": "건",
+        "source": "독립 합성 수치",
+        "basis_date": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "slug": "facility-inspection-intervals",
+    "title": "편의시설 점검주기 안내",
+    "department": "정보공개지원실",
+    "frequency": "변경 시",
+    "updated_on": "2026-10-29",
+    "description": "공개 편의시설 목록을 바탕으로 작성한 점검 항목·주기의 합성 예시입니다. 실제 점검 이력, 완료 여부 또는 의무 점검 기준을 의미하지 않습니다.",
+    "fields": {
+      "facility_id": "시설 식별자",
+      "airport": "공항",
+      "facility_name": "시설명",
+      "inspection_item": "예시 확인 항목",
+      "interval_days": "예시 주기",
+      "unit": "주기 단위",
+      "basis": "자료 구분",
+      "basis_date": "작성 기준일"
+    },
+    "rows": [
+      {
+        "facility_id": "F101",
+        "airport": "하늘",
+        "facility_name": "종합안내소",
+        "inspection_item": "안내문과 표지 상태 확인",
+        "interval_days": 7,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F102",
+        "airport": "하늘",
+        "facility_name": "가족휴게실",
+        "inspection_item": "휴게공간 정돈과 통행 동선 확인",
+        "interval_days": 1,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F103",
+        "airport": "하늘",
+        "facility_name": "수유실",
+        "inspection_item": "출입 및 이용 안내 상태 확인",
+        "interval_days": 1,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F104",
+        "airport": "하늘",
+        "facility_name": "이동지원 데스크",
+        "inspection_item": "접근 동선과 안내 표지 확인",
+        "interval_days": 7,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F105",
+        "airport": "하늘",
+        "facility_name": "문화마당",
+        "inspection_item": "이용 구역과 안내 표지 확인",
+        "interval_days": 7,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F106",
+        "airport": "하늘",
+        "facility_name": "분실물 안내창구",
+        "inspection_item": "위치 및 이용 안내문 확인",
+        "interval_days": 30,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F201",
+        "airport": "가람",
+        "facility_name": "종합안내소",
+        "inspection_item": "안내문과 표지 상태 확인",
+        "interval_days": 7,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F202",
+        "airport": "가람",
+        "facility_name": "가족휴게실",
+        "inspection_item": "휴게공간 정돈과 통행 동선 확인",
+        "interval_days": 1,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F203",
+        "airport": "가람",
+        "facility_name": "수유실",
+        "inspection_item": "출입 및 이용 안내 상태 확인",
+        "interval_days": 1,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F204",
+        "airport": "가람",
+        "facility_name": "이동지원 데스크",
+        "inspection_item": "접근 동선과 안내 표지 확인",
+        "interval_days": 7,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F205",
+        "airport": "가람",
+        "facility_name": "문화마당",
+        "inspection_item": "이용 구역과 안내 표지 확인",
+        "interval_days": 7,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F206",
+        "airport": "가람",
+        "facility_name": "분실물 안내창구",
+        "inspection_item": "위치 및 이용 안내문 확인",
+        "interval_days": 30,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F301",
+        "airport": "누리",
+        "facility_name": "종합안내소",
+        "inspection_item": "안내문과 표지 상태 확인",
+        "interval_days": 7,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F302",
+        "airport": "누리",
+        "facility_name": "가족휴게실",
+        "inspection_item": "휴게공간 정돈과 통행 동선 확인",
+        "interval_days": 1,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F303",
+        "airport": "누리",
+        "facility_name": "수유실",
+        "inspection_item": "출입 및 이용 안내 상태 확인",
+        "interval_days": 1,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F304",
+        "airport": "누리",
+        "facility_name": "이동지원 데스크",
+        "inspection_item": "접근 동선과 안내 표지 확인",
+        "interval_days": 7,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F305",
+        "airport": "누리",
+        "facility_name": "문화마당",
+        "inspection_item": "이용 구역과 안내 표지 확인",
+        "interval_days": 7,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "facility_id": "F306",
+        "airport": "누리",
+        "facility_name": "분실물 안내창구",
+        "inspection_item": "위치 및 이용 안내문 확인",
+        "interval_days": 30,
+        "unit": "일",
+        "basis": "합성 점검주기 예시",
+        "basis_date": "2026-10-29"
+      }
+    ]
+  },
+  {
+    "slug": "environment-campaigns",
+    "title": "환경 캠페인 활동목록",
+    "department": "정보공개지원실",
+    "frequency": "변경 시",
+    "updated_on": "2026-10-29",
+    "description": "공항별 환경 참여 활동을 설명하기 위한 기획 예시입니다. 실제 행사·활동 완료 내역이나 ESG 지표의 건별 원자료가 아닙니다.",
+    "fields": {
+      "campaign_id": "활동 식별자",
+      "airport": "공항",
+      "activity": "활동명",
+      "target_area": "대상 구역",
+      "planned_period": "기획상 예시 기간(월)",
+      "outline": "주요 내용",
+      "status": "활동 구분",
+      "basis_date": "작성 기준일"
+    },
+    "rows": [
+      {
+        "campaign_id": "EC26-01",
+        "airport": "하늘",
+        "activity": "분리배출 안내 개선",
+        "target_area": "여객터미널",
+        "planned_period": "2026-07",
+        "outline": "분리배출 표기와 배출 위치 안내",
+        "status": "기획 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "campaign_id": "EC26-02",
+        "airport": "하늘",
+        "activity": "다회용 안내물 이용",
+        "target_area": "공용 안내공간",
+        "planned_period": "2026-08",
+        "outline": "재사용 가능한 안내물 이용 방법 소개",
+        "status": "기획 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "campaign_id": "EC26-03",
+        "airport": "하늘",
+        "activity": "에너지 절약 안내",
+        "target_area": "대합실",
+        "planned_period": "2026-09",
+        "outline": "공용 조명과 에너지 절약 안내",
+        "status": "기획 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "campaign_id": "EC26-04",
+        "airport": "가람",
+        "activity": "분리배출 안내 개선",
+        "target_area": "여객터미널",
+        "planned_period": "2026-07",
+        "outline": "배출 품목과 수거 지점 안내",
+        "status": "기획 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "campaign_id": "EC26-05",
+        "airport": "가람",
+        "activity": "자원순환 안내",
+        "target_area": "문화마당",
+        "planned_period": "2026-08",
+        "outline": "자원순환 참여 방법 소개",
+        "status": "기획 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "campaign_id": "EC26-06",
+        "airport": "가람",
+        "activity": "에너지 절약 안내",
+        "target_area": "공용 통로",
+        "planned_period": "2026-09",
+        "outline": "이용자 대상 에너지 절약 안내",
+        "status": "기획 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "campaign_id": "EC26-07",
+        "airport": "누리",
+        "activity": "분리배출 안내 개선",
+        "target_area": "여객터미널",
+        "planned_period": "2026-07",
+        "outline": "안내표지와 배출 장소 설명",
+        "status": "기획 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "campaign_id": "EC26-08",
+        "airport": "누리",
+        "activity": "다회용 안내물 이용",
+        "target_area": "공용 안내공간",
+        "planned_period": "2026-08",
+        "outline": "안내물 회수와 재사용 방법 소개",
+        "status": "기획 예시",
+        "basis_date": "2026-10-29"
+      },
+      {
+        "campaign_id": "EC26-09",
+        "airport": "누리",
+        "activity": "환경 참여 안내",
+        "target_area": "문화마당",
+        "planned_period": "2026-09",
+        "outline": "이용자 대상 환경 실천 안내",
+        "status": "기획 예시",
+        "basis_date": "2026-10-29"
+      }
+    ]
+  }
+]

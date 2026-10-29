@@ -3,6 +3,12 @@ function site_content(): array {
     static $content=null;
     return $content??=json_decode(file_get_contents(dirname(__DIR__).'/database/content.json'),true,512,JSON_THROW_ON_ERROR);
 }
+require_once __DIR__.'/site-guides.php';
+/** Prefer persisted guide content after an explicit import. */
+function site_enrichments(): array {
+    static $items=null;
+    return $items??=site_guide_overlay(site_guide_sources());
+}
 function site_sections(): array { return site_content()['sections']; }
 function public_categories(): array { return ['입찰','채용','정보공개','보도자료','경영공시','ESG','안전알리미','공공데이터','사규']; }
 function reservation_kinds(): array { return ['항공권','주차','면세품','호텔','렌터카','교통약자','문화활동','공간대관','여행상품']; }
@@ -69,7 +75,9 @@ function offer_media_id(int $offerId): ?string {
     return [27 => 'N02', 29 => 'N03'][$offerId] ?? null;
 }
 
-function offer_image(string $kind, ?int $offerId = null): string {
+function offer_image(string $kind, ?int $offerId = null, ?string $title = null): string {
+    $parkingImages=['하늘공항 단기주차'=>'haneul-parking-short-v1.png','하늘공항 장기주차'=>'haneul-parking-long-v1.png','가람공항 주차'=>'haneul-parking-coast-v1.png'];
+    if ($kind==='주차' && isset($parkingImages[$title]) && is_file(APP_ROOT.'/public/assets/images/'.$parkingImages[$title])) { return $parkingImages[$title]; }
     $assetId = offer_media_id($offerId ?? 0);
     if ($assetId && ($media = site_media($assetId))) { return $media['file']; }
  return ['항공권'=>'airport-hero.png','주차'=>'airport-parking.png','렌터카'=>'airport-parking.png','호텔'=>'airport-hotel.png','문화활동'=>'airport-culture.png','여행상품'=>'airport-coast.png','공간대관'=>'airport-interior.png','교통약자'=>'airport-interior.png','면세품'=>'airport-interior.png'][$kind]??'airport-hero.png';

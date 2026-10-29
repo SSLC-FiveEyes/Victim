@@ -1,0 +1,181 @@
+{
+  "slug": "facility-guides",
+  "title": "공항 편의시설 이용 안내",
+  "department": "운영지원팀",
+  "frequency": "변경 시",
+  "updated_on": "2026-10-29",
+  "description": "공항별 편의시설의 용도와 이용 시 확인할 사항을 안내합니다.",
+  "fields": {
+    "facility_id": "시설 식별자",
+    "airport": "공항",
+    "name": "시설명",
+    "description": "시설 안내",
+    "note": "이용 전 확인",
+    "related_label": "관련 서비스",
+    "related_url": "관련 경로"
+  },
+  "rows": [
+    {
+      "facility_id": "F101",
+      "airport": "하늘",
+      "name": "종합안내소",
+      "description": "터미널 시설과 이동 경로를 살펴볼 때 먼저 확인할 수 있는 안내 지점입니다.",
+      "note": "안내가 필요한 시설명이나 이용 구역을 미리 확인하면 관련 정보를 찾기 쉽습니다.",
+      "related_label": "공항이용 안내",
+      "related_url": "/airport.php"
+    },
+    {
+      "facility_id": "F102",
+      "airport": "하늘",
+      "name": "가족휴게실",
+      "description": "가족이 이동 중 잠시 쉬어갈 수 있도록 안내하는 휴식 공간입니다.",
+      "note": "같은 층의 수유실은 별도 시설로 구분되어 있으므로 필요한 공간을 선택해 주세요.",
+      "related_label": "가족휴게실 안내",
+      "related_url": "/facilities.php?facility=F102"
+    },
+    {
+      "facility_id": "F103",
+      "airport": "하늘",
+      "name": "수유실",
+      "description": "영유아를 동반한 이용자를 위한 별도 공간으로 안내합니다.",
+      "note": "가족휴게실과는 다른 시설입니다. 방문 전 위치와 운영시간을 확인해 주세요.",
+      "related_label": "편의시설 목록",
+      "related_url": "/facilities.php"
+    },
+    {
+      "facility_id": "F104",
+      "airport": "하늘",
+      "name": "이동지원 데스크",
+      "description": "공항 이동에 도움이 필요한 이용자를 위한 안내 지점입니다.",
+      "note": "이동지원 신청 화면에서 이용 범위를 먼저 확인할 수 있습니다. 신청은 실제 지원 배정에 연결되지 않습니다.",
+      "related_label": "이동지원 신청",
+      "related_url": "/reservations/?kind=%EA%B5%90%ED%86%B5%EC%95%BD%EC%9E%90"
+    },
+    {
+      "facility_id": "F105",
+      "airport": "하늘",
+      "name": "문화마당",
+      "description": "공항에서 문화 프로그램과 관련 안내를 살펴볼 수 있는 공간입니다.",
+      "note": "프로그램별 안내와 신청 가능 여부는 문화활동 목록에서 확인해 주세요.",
+      "related_label": "문화활동 보기",
+      "related_url": "/reservations/?kind=%EB%AC%B8%ED%99%94%ED%99%9C%EB%8F%99"
+    },
+    {
+      "facility_id": "F106",
+      "airport": "하늘",
+      "name": "분실물 안내창구",
+      "description": "이용 중 물건을 잃어버렸을 때 확인할 수 있는 안내 지점입니다.",
+      "note": "발견 장소와 시각을 정리해 문의할 수 있습니다. 이 누리집에는 실제 분실물 접수·조회 기능이 없습니다.",
+      "related_label": "고객의 소리",
+      "related_url": "/customer/board.php"
+    },
+    {
+      "facility_id": "F201",
+      "airport": "가람",
+      "name": "종합안내소",
+      "description": "터미널 시설과 이동 경로를 살펴볼 때 먼저 확인할 수 있는 안내 지점입니다.",
+      "note": "안내가 필요한 시설명이나 이용 구역을 미리 확인하면 관련 정보를 찾기 쉽습니다.",
+      "related_label": "공항이용 안내",
+      "related_url": "/airport.php"
+    },
+    {
+      "facility_id": "F202",
+      "airport": "가람",
+      "name": "가족휴게실",
+      "description": "가족이 이동 중 잠시 쉬어갈 수 있도록 안내하는 휴식 공간입니다.",
+      "note": "같은 층의 수유실은 별도 시설로 구분되어 있으므로 필요한 공간을 선택해 주세요.",
+      "related_label": "시설 목록",
+      "related_url": "/facilities.php?airport=%EA%B0%80%EB%9E%8C"
+    },
+    {
+      "facility_id": "F203",
+      "airport": "가람",
+      "name": "수유실",
+      "description": "영유아를 동반한 이용자를 위한 별도 공간으로 안내합니다.",
+      "note": "가족휴게실과는 다른 시설입니다. 방문 전 위치와 운영시간을 확인해 주세요.",
+      "related_label": "편의시설 목록",
+      "related_url": "/facilities.php"
+    },
+    {
+      "facility_id": "F204",
+      "airport": "가람",
+      "name": "이동지원 데스크",
+      "description": "공항 이동에 도움이 필요한 이용자를 위한 안내 지점입니다.",
+      "note": "이동지원 신청 화면에서 이용 범위를 먼저 확인할 수 있습니다. 신청은 실제 지원 배정에 연결되지 않습니다.",
+      "related_label": "이동지원 신청",
+      "related_url": "/reservations/?kind=%EA%B5%90%ED%86%B5%EC%95%BD%EC%9E%90"
+    },
+    {
+      "facility_id": "F205",
+      "airport": "가람",
+      "name": "문화마당",
+      "description": "공항에서 문화 프로그램과 관련 안내를 살펴볼 수 있는 공간입니다.",
+      "note": "프로그램별 안내와 신청 가능 여부는 문화활동 목록에서 확인해 주세요.",
+      "related_label": "문화활동 보기",
+      "related_url": "/reservations/?kind=%EB%AC%B8%ED%99%94%ED%99%9C%EB%8F%99"
+    },
+    {
+      "facility_id": "F206",
+      "airport": "가람",
+      "name": "분실물 안내창구",
+      "description": "이용 중 물건을 잃어버렸을 때 확인할 수 있는 안내 지점입니다.",
+      "note": "발견 장소와 시각을 정리해 문의할 수 있습니다. 이 누리집에는 실제 분실물 접수·조회 기능이 없습니다.",
+      "related_label": "고객의 소리",
+      "related_url": "/customer/board.php"
+    },
+    {
+      "facility_id": "F301",
+      "airport": "누리",
+      "name": "종합안내소",
+      "description": "터미널 시설과 이동 경로를 살펴볼 때 먼저 확인할 수 있는 안내 지점입니다.",
+      "note": "안내가 필요한 시설명이나 이용 구역을 미리 확인하면 관련 정보를 찾기 쉽습니다.",
+      "related_label": "공항이용 안내",
+      "related_url": "/airport.php"
+    },
+    {
+      "facility_id": "F302",
+      "airport": "누리",
+      "name": "가족휴게실",
+      "description": "가족이 이동 중 잠시 쉬어갈 수 있도록 안내하는 휴식 공간입니다.",
+      "note": "같은 층의 수유실은 별도 시설로 구분되어 있으므로 필요한 공간을 선택해 주세요.",
+      "related_label": "시설 목록",
+      "related_url": "/facilities.php?airport=%EB%88%84%EB%A6%AC"
+    },
+    {
+      "facility_id": "F303",
+      "airport": "누리",
+      "name": "수유실",
+      "description": "영유아를 동반한 이용자를 위한 별도 공간으로 안내합니다.",
+      "note": "가족휴게실과는 다른 시설입니다. 방문 전 위치와 운영시간을 확인해 주세요.",
+      "related_label": "편의시설 목록",
+      "related_url": "/facilities.php"
+    },
+    {
+      "facility_id": "F304",
+      "airport": "누리",
+      "name": "이동지원 데스크",
+      "description": "공항 이동에 도움이 필요한 이용자를 위한 안내 지점입니다.",
+      "note": "이동지원 신청 화면에서 이용 범위를 먼저 확인할 수 있습니다. 신청은 실제 지원 배정에 연결되지 않습니다.",
+      "related_label": "이동지원 신청",
+      "related_url": "/reservations/?kind=%EA%B5%90%ED%86%B5%EC%95%BD%EC%9E%90"
+    },
+    {
+      "facility_id": "F305",
+      "airport": "누리",
+      "name": "문화마당",
+      "description": "공항에서 문화 프로그램과 관련 안내를 살펴볼 수 있는 공간입니다.",
+      "note": "프로그램별 안내와 신청 가능 여부는 문화활동 목록에서 확인해 주세요.",
+      "related_label": "문화활동 보기",
+      "related_url": "/reservations/?kind=%EB%AC%B8%ED%99%94%ED%99%9C%EB%8F%99"
+    },
+    {
+      "facility_id": "F306",
+      "airport": "누리",
+      "name": "분실물 안내창구",
+      "description": "이용 중 물건을 잃어버렸을 때 확인할 수 있는 안내 지점입니다.",
+      "note": "발견 장소와 시각을 정리해 문의할 수 있습니다. 이 누리집에는 실제 분실물 접수·조회 기능이 없습니다.",
+      "related_label": "고객의 소리",
+      "related_url": "/customer/board.php"
+    }
+  ]
+}

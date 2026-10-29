@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__).'/bootstrap.php';
+require_once __DIR__.'/questions.php';
+require_once __DIR__.'/contact.php';
 
 final class RegistrationProblem extends RuntimeException {
     public function __construct(public readonly array $errors, public readonly string $reason, public readonly int $httpStatus=422) {
@@ -33,8 +35,10 @@ function registration_validate(array $input): array {
     }
     if ($confirmation==='' || !hash_equals($password,$confirmation)) { $errors['password_confirmation']='비밀번호 확인이 일치하지 않습니다.'; }
     if (!$values['agree']) { $errors['agree']='계정 정보 저장과 가상 서비스 이용 안내를 확인해 주세요.'; }
+    try { $question=question_validate($input); } catch (RecoveryProblem $ex) { $errors=array_merge($errors,$ex->errors); }
+    try { $contact=contact_validate($input); } catch (ContactProblem $ex) { $errors=array_merge($errors,$ex->errors); }
     if ($errors) { throw new RegistrationProblem($errors,'invalid_fields'); }
-    return ['username'=>$values['username'],'display_name'=>$values['display_name'],'password'=>$password];
+    return ['username'=>$values['username'],'display_name'=>$values['display_name'],'password'=>$password,'question'=>$question,'contact'=>$contact];
 }
 
 function register_visitor(array $input): int {
@@ -45,13 +49,18 @@ function register_visitor(array $input): int {
     $hash=password_hash($data['password'],PASSWORD_DEFAULT);
     if ($hash===false) { throw new RuntimeException('Unable to prepare visitor credentials'); }
     try {
+        db()->beginTransaction();
         // Role, membership and account state are server-owned; submitted privileged fields are never bound.
-        query("INSERT INTO users(username,password_hash,full_name,role,department_id,company_id,account_status) VALUES(?,?,?,'VISITOR',NULL,NULL,'ACTIVE')",[$data['username'],$hash,$data['display_name']]);
-    } catch (PDOException $ex) {
-        if ((int)($ex->errorInfo[1]??0)===1062) {
+        query("INSERT INTO users(username,password_hash,full_name,role,department_id,company_id,account_status,email,phone,postal_code,address,address_detail) VALUES(?,?,?,'VISITOR',NULL,NULL,'ACTIVE',?,?,?,?,?)",[$data['username'],$hash,$data['display_name'],$data['contact']['email'],$data['contact']['phone'],$data['contact']['postal_code'],$data['contact']['address'],$data['contact']['address_detail']]);
+        $id=(int)db()->lastInsertId();
+        question_store($id,$data['question']);
+        db()->commit();
+    } catch (Throwable $ex) {
+        if (db()->inTransaction()) { db()->rollBack(); }
+        if ($ex instanceof PDOException && (int)($ex->errorInfo[1]??0)===1062) {
             throw new RegistrationProblem(['username'=>'이미 사용 중인 아이디입니다. 다른 아이디를 입력해 주세요.'],'duplicate_username',409);
         }
         throw $ex;
     }
-    return (int)db()->lastInsertId();
+    return $id;
 }

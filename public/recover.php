@@ -20,7 +20,7 @@ header('Pragma: no-cache'); header('Referrer-Policy: no-referrer');
 page_header('비밀번호 복구');
 ?>
 <main id="main" class="login-section container"><section class="login-intro"><span class="eyebrow">RECOVER MY HANEUL</span><h1>보관한 코드로<br>비밀번호를 복구하세요.</h1><p>로그인 중 미리 발급받아 보관한 일회용 복구코드가 필요합니다.</p><div class="info-box"><h2>이용 전 확인</h2><p>일반 회원의 아이디와 복구코드로 새 비밀번호를 설정합니다. 성공하면 코드는 소모되며 이전에 로그인한 기기는 다시 로그인해야 합니다.</p><p>코드를 발급받지 않았거나 분실한 경우 이 화면에서 새 코드를 받을 수 없습니다.</p></div><a class="inline-link" href="/login.php">로그인으로 돌아가기 →</a></section>
-<section class="login-card"><div class="login-card-title"><?=icon('shield',30)?><h2>일회용 코드로 복구</h2><p>아이디와 보관한 복구코드를 입력해 주세요.</p></div>
+<section class="login-card"><p><a class="inline-link" href="/recover-question.php">질문에 답해 비밀번호 찾기 →</a></p><div class="login-card-title"><?=icon('shield',30)?><h2>일회용 코드로 복구</h2><p>아이디와 보관한 복구코드를 입력해 주세요.</p></div>
 <?php if($errors):?><div class="form-error" role="alert"><ul><?php foreach($errors as $field=>$message):?><li><a href="#<?=e($field)?>"><?=e($message)?></a></li><?php endforeach;?></ul></div><?php endif;?>
 <form class="service-form" method="post" action="/recover.php"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>">
 <label for="username">아이디</label><input id="username" name="username" type="text" maxlength="50" autocomplete="username" autocapitalize="none" spellcheck="false" required value="<?=e($username)?>">

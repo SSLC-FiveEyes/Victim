@@ -42,3 +42,39 @@
 각 사진은 상세 1280×720, 카드 640×360, 모바일 768×576 WebP로 변환했다. 대표 파일명에 `-card`, `-mobile` 접미사를 붙인 파일이 해당 파생본이다. 원본의 장면을 바꾸는 추가 합성은 하지 않았다. 실제 현장·행사 실적·완공 증빙으로 쓰지 않고, 화면의 가까운 캡션에서 AI 생성 가상 이미지라고 표시한다. 회의실 A는 좌우 각 3개와 양끝 2개로 8개 의자를 확인했고, 공항교실은 강사와 어린이가 모형 비행기로 체험하는 장면으로 한정했다.
 
 전체 최종 요청문·도구 반환 원본 경로·프로젝트 원본·해시·파생본 실제 크기·검수 결과는 [image-generation-results-2026-10-28.json](image-generation-results-2026-10-28.json)에 기록했다. [이미지 자산 목록](image-asset-plan-2026-10-28.json)은 이 3종만 `generated_accepted`로 갱신했다. N04~N12의 9종은 제작 계획 상태다. 생성물의 독점성이나 저작권 성립을 이 제작 기록이 보증하지 않는다.
+
+## 2026년 10월 29일 추가 제작
+
+내장 `image_gen`으로 가상의 공항 안전 점검 장면을 새로 제작했다. 실제 공항·사람·사건의 사진이 아니다.
+
+- 파일: `public/assets/images/haneul-runway-inspection-v1.png`
+- 최종 요청: “Use case: photorealistic-natural. Asset type: a landscape editorial photograph for a fictional Korean regional airport public gallery. Scene: airport staff in safety vests conducting a routine morning runway inspection together beside a parked maintenance vehicle, distant terminal and runway under soft daylight. Documentary photography, realistic, calm, professional, no identifiable people, no text, logos, watermarks, flags, or real airport branding. Entire scene is fictional.”
+
+### 주차장 사진 3종
+
+내장 `image_gen`으로 제작했고 실제 공항 사진이 아니다. 아래는 각 최종 요청이다.
+
+- `public/assets/images/haneul-parking-short-v1.png`: Photorealistic editorial landscape image for fictional Korean regional airport short-stay parking area: close terminal entrance, pedestrian walkway, compact cars, morning sunlight, professional architectural photograph. No text, signage, logos, readable plates or identifiable real airport. Fictional scene.
+- `public/assets/images/haneul-parking-long-v1.png`: Photorealistic editorial landscape image for fictional Korean regional airport long-stay parking: large multistory parking structure seen from landscaped pedestrian path, distant terminal and control tower, soft daylight, professional architectural photograph. No text, logos, readable plates or identifiable real airport. Fictional scene.
+- `public/assets/images/haneul-parking-coast-v1.png`: Photorealistic editorial landscape image for fictional Korean regional airport parking near coast: modest low-rise terminal and landscaped open-air parking, unbranded parked cars, blue sky and hills, quiet welcoming atmosphere, professional architectural photograph. No text, logos, readable plates or identifiable real airport. Fictional scene.
+
+### 공사 소개 화면 사진 3종
+
+2026-10-29 내장 `image_gen`으로 생성했다. 아래 인물·장소는 실재 기관의 사진이 아니다.
+
+- `public/assets/images/haneul-headquarters-v1.png`: Photorealistic architectural editorial photography of the headquarters of a fictional Korean regional airport corporation: modern modest public office building near a leafy airport boulevard, glass and light stone, people walking naturally in distance, morning daylight, wide landscape. No text, readable signs, logos, flags, recognizable real airport or watermark.
+- `public/assets/images/haneul-leadership-v1.png`: Photorealistic corporate editorial photography for a fictional Korean regional airport corporation: diverse professional airport management staff discussing terminal operations around a table in a bright modern meeting room, plans on table, windows overlooking a distant terminal; natural candid scene, landscape. No readable documents, logos, text, badges or identifiable famous people.
+- `public/assets/images/haneul-access-v1.png`: Photorealistic editorial landscape photo for a fictional Korean regional airport: a welcoming public entrance with accessible pedestrian path, sheltered transit stop, trees and unbranded modern terminal in background, morning light. No readable signage, logos, license plates, flags or recognizable real airport.
+
+### 공항 안내 캐릭터 ‘하루’
+
+- 파일: `public/assets/images/haneul-haru-v1.png`; 내장 `image_gen`의 투명 배경 이미지로 제작했다.
+- 최종 요청: Use case: illustration-story. Asset type: official mascot illustration for a fictional regional airport corporation website. Create Haru, an original friendly airport cloud mascot: a single rounded bright white cloud character, tiny sky-blue wing-like arms, wearing a burgundy aviator scarf and a small navy cap with a simple generic white circle, kind expressive eyes, tiny feet, approachable public-service character, polished clean flat vector-like 2D illustration, full body centered with ample clear space around it. No words, letters, watermark, existing logos, real company or recognizable copyrighted character. Transparent background.
+
+### 경영전략·인재육성 사진 3종 (2026-10-29)
+
+내장 `image_gen`으로 만든 가상의 이미지이며 실제 인물·기관의 사진이 아니다.
+
+- `public/assets/images/haneul-vision2035-v1.png`: Use case: photorealistic-natural. Website banner for a fictional Korean regional airport corporation's 2035 strategy page: wide elevated view of an original modern airport terminal integrated with landscaped surroundings and distant low mountains, a few unbranded aircraft and road connections, bright optimistic morning light, realistic architectural editorial photography. No text, logos, airline markings, watermark or identifiable real location.
+- `public/assets/images/haneul-careers-v1.png`: Use case: photorealistic-natural. Website banner for a fictional Korean regional airport corporation career page: three airport colleagues from different professional roles, in a terminal, having a friendly discussion over a tablet; one safety officer in a plain high visibility vest, one operations staff member, one customer service staff member. Natural candid Korean workplace scene, landscape composition, no identifiable celebrities, logos, text or watermark.
+- `public/assets/images/haneul-training-v1.png`: Use case: photorealistic-natural. Website banner for a fictional Korean airport corporation employee training page: diverse adult airport staff in a modern training room learning together with a tabletop scale model of an airport; instructor explains, participants engage, candid documentary photography, soft daylight, landscape. No logos, readable text, badges, watermarks, or identifiable real people.

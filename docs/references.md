@@ -11,3 +11,5 @@
 시나리오 연구·기사 R1–R19의 전체 서지는 팀 Notion의 공항공사 시나리오 참고자료집에서 관리합니다. 화면 레퍼런스를 해당 기관의 실제 침해·관리 부실 주장으로 사용하지 않습니다.
 
 이용자·공개 메뉴의 상세 근거는 [이용자 조사](user-journeys.md), 원문 복제와 자체 작성의 구분 및 생성 이미지 기록은 [저작권·이미지](licensing-and-assets.md)를 따른다.
+
+- 2026-10-29 [EUROCONTROL Airport Collaborative Decision Making](https://www.eurocontrol.int/concept/airport-collaborative-decision-making): A-CDM의 참여자 간 운항 정보 공유와 협업 개념을 참고했다. 누리집이 실제 A-CDM 운영망에 연결되었다는 의미는 아니다.

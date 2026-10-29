@@ -10,18 +10,18 @@ function member_fingerprints(string $table,string $idField): array {
 }
 function member_counts(): array {
     $counts=[];
-    foreach(['users','customer_tickets','reservations','parking_bookings','jobs','account_recovery_codes'] as $table) { $counts[$table]=(int)query('SELECT COUNT(*) FROM '.$table)->fetchColumn(); }
+    foreach(['users','customer_tickets','reservations','parking_bookings','jobs','account_recovery_codes','account_recovery_questions'] as $table) { $counts[$table]=(int)query('SELECT COUNT(*) FROM '.$table)->fetchColumn(); }
     return $counts;
 }
 function member_preserved(array $baseline): bool {
-    foreach(['users'=>'id','account_recovery_codes'=>'user_id'] as $table=>$key) {
+    foreach(['users'=>'id','account_recovery_codes'=>'user_id','account_recovery_questions'=>'user_id'] as $table=>$key) {
         $current=array_column(member_fingerprints($table,$key),'fingerprint','id');
         foreach($baseline[$table]??[] as $r) { if(($current[$r['id']]??null)!==$r['fingerprint']) { return false; } }
     }
     return true;
 }
 if($mode==='--snapshot') {
-    echo json_encode(['db_started_at'=>query('SELECT CURRENT_TIMESTAMP')->fetchColumn(),'users'=>member_fingerprints('users','id'),'account_recovery_codes'=>member_fingerprints('account_recovery_codes','user_id'),'counts'=>member_counts()],JSON_THROW_ON_ERROR).PHP_EOL; exit;
+    echo json_encode(['db_started_at'=>query('SELECT CURRENT_TIMESTAMP')->fetchColumn(),'users'=>member_fingerprints('users','id'),'account_recovery_codes'=>member_fingerprints('account_recovery_codes','user_id'),'account_recovery_questions'=>member_fingerprints('account_recovery_questions','user_id'),'counts'=>member_counts()],JSON_THROW_ON_ERROR).PHP_EOL; exit;
 }
 if(!isset($manifest['baseline']['db_started_at'],$manifest['baseline']['users'],$manifest['baseline']['account_recovery_codes'])) { throw new RuntimeException('Pre-test snapshot missing'); }
 $baselineIds=array_column($manifest['baseline']['users'],'id'); $fixtures=[];
@@ -35,14 +35,21 @@ foreach($manifest['fixtures']??[] as $expected) {
     }
     $fixtures[(int)$u['id']]=$u;
 }
+if($mode==='--simulate-legacy-member') {
+    foreach($fixtures as $u) {
+        if(str_ends_with($u['username'],'_b')) { query('DELETE FROM account_recovery_questions WHERE user_id=?',[$u['id']]); }
+    }
+    echo json_encode(['baseline_preserved'=>member_preserved($manifest['baseline'])],JSON_THROW_ON_ERROR).PHP_EOL; exit;
+}
 if($mode==='--inspect') {
     $result=[];
     foreach($fixtures as $u) {
         $record=query('SELECT * FROM account_recovery_codes WHERE user_id=?',[$u['id']])->fetch();
+        $question=query('SELECT * FROM account_recovery_questions WHERE user_id=?',[$u['id']])->fetch();
         $candidate=$manifest['password_candidate']??null;
         $code=$manifest['code_candidate']??null;
         $compact=is_string($code)?str_replace('-','',substr($code,4)):'';
-        $result[]=['id'=>(int)$u['id'],'username'=>$u['username'],'full_name'=>$u['full_name'],'role'=>$u['role'],'department_id'=>$u['department_id'],'company_id'=>$u['company_id'],'account_status'=>$u['account_status'],'password_matches'=>is_string($candidate)&&password_verify($candidate,$u['password_hash']),'password_is_plaintext'=>is_string($candidate)&&hash_equals($candidate,$u['password_hash']),'recovery_exists'=>(bool)$record,'recovery_used'=>$record&&$record['used_at']!==null,'recovery_code_matches'=>$record&&is_string($code)&&hash_equals($record['code_hash'],hash('sha256',$compact)),'recovery_code_is_plaintext'=>$record&&is_string($code)&&(hash_equals($record['code_hash'],$code)||hash_equals($record['code_hash'],$compact))];
+        $result[]=['id'=>(int)$u['id'],'username'=>$u['username'],'full_name'=>$u['full_name'],'role'=>$u['role'],'department_id'=>$u['department_id'],'company_id'=>$u['company_id'],'account_status'=>$u['account_status'],'password_matches'=>is_string($candidate)&&password_verify($candidate,$u['password_hash']),'password_is_plaintext'=>is_string($candidate)&&hash_equals($candidate,$u['password_hash']),'question_exists'=>(bool)$question,'question_answer_hash_valid'=>$question && password_verify(hash('sha256','SyntheticAnswer'),$question['answer_hash']),'question_answer_plaintext'=>$question && $question['answer_hash']==='SyntheticAnswer','recovery_exists'=>(bool)$record,'recovery_used'=>$record&&$record['used_at']!==null,'recovery_code_matches'=>$record&&is_string($code)&&hash_equals($record['code_hash'],hash('sha256',$compact)),'recovery_code_is_plaintext'=>$record&&is_string($code)&&(hash_equals($record['code_hash'],$code)||hash_equals($record['code_hash'],$compact))];
     }
     echo json_encode(['users'=>$result,'baseline_preserved'=>member_preserved($manifest['baseline']),'counts'=>member_counts()],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR).PHP_EOL; exit;
 }
@@ -65,6 +72,7 @@ try {
             query('DELETE FROM customer_tickets WHERE id=? AND user_id=?',[$ticket['id'],$id]); $removedTickets[]=(int)$ticket['id'];
         }
         $removedCodes+=query('DELETE FROM account_recovery_codes WHERE user_id=?',[$id])->rowCount();
+        query('DELETE FROM recovery_question_attempts WHERE scope_hash=?',[hash('sha256','account:'.$u['username'])]);
         query("DELETE FROM users WHERE id=? AND username=? AND role='VISITOR'",[$id,$u['username']]); $removedUsers[]=$id;
     }
     if(!member_preserved($manifest['baseline'])) { throw new RuntimeException('Existing member state changed; cleanup rolled back'); }

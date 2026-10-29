@@ -10,6 +10,8 @@ if($q!=='') {
     foreach(site_content()['topics'] as $key=>$topic) {
         $pieces=[];
         array_walk_recursive($topic,static function($value) use (&$pieces): void { if(is_string($value)) { $pieces[]=$value; } });
+        $enrichedText=site_enrichments()[$key]??[];
+        array_walk_recursive($enrichedText,static function($value) use (&$pieces): void { if(is_string($value)) { $pieces[]=$value; } });
         $text=implode(' ',$pieces);
         if(mb_stripos($text,$q)!==false) { $results[]=['안내',$topic['title'],'/service.php?topic='.$key,$snippet($text)]; }
     }
@@ -28,6 +30,8 @@ if($q!=='') {
     }
     // Literal search characters must not become SQL LIKE wildcards.
     $like='%'.str_replace(['!','%','_'],['!!','!%','!_'],$q).'%';
+    foreach(query("SELECT id,kind,title,body FROM public_content WHERE is_published=1 AND (title LIKE ? ESCAPE '!' OR body LIKE ? ESCAPE '!') ORDER BY published_on DESC,id DESC LIMIT 30",[$like,$like])->fetchAll() as $p) { $labels=['publication'=>'간행물','photo'=>'사진','notice'=>'공지사항','press'=>'보도자료','form'=>'서식']; $results[]=[$labels[$p['kind']]??'공개자료',$p['title'],'/content.php?kind='.rawurlencode($p['kind']).'&id='.$p['id'],$snippet($p['body'])]; }
+    foreach(query("SELECT id,title,body FROM news_videos WHERE is_published=1 AND (title LIKE ? ESCAPE '!' OR body LIKE ? ESCAPE '!') ORDER BY published_on DESC,id DESC LIMIT 30",[$like,$like])->fetchAll() as $p) { $results[]=['동영상',$p['title'],'/service.php?topic=news-3-1&id='.$p['id'],$snippet($p['body'])]; }
     foreach(query("SELECT id,title,category,body FROM public_posts WHERE title LIKE ? ESCAPE '!' OR body LIKE ? ESCAPE '!' ORDER BY published_on DESC,id DESC LIMIT 30",[$like,$like])->fetchAll() as $p) { $results[]=[$p['category'],$p['title'],'/information.php?id='.$p['id'],$snippet($p['body'])]; }
     foreach(query("SELECT id,title,body FROM notices WHERE title LIKE ? ESCAPE '!' OR body LIKE ? ESCAPE '!' ORDER BY published_at DESC,id DESC LIMIT 20",[$like,$like])->fetchAll() as $p) { $results[]=['공지',$p['title'],'/notices.php?id='.$p['id'],$snippet($p['body'])]; }
     foreach(query("SELECT id,title,kind,summary,description,location FROM service_offers WHERE title LIKE ? ESCAPE '!' OR kind LIKE ? ESCAPE '!' OR summary LIKE ? ESCAPE '!' OR description LIKE ? ESCAPE '!' OR location LIKE ? ESCAPE '!' ORDER BY id LIMIT 20",array_fill(0,5,$like))->fetchAll() as $p) { $results[]=['통합예약',$p['title'],'/reservations/?id='.$p['id'],$snippet($p['summary'].' '.$p['description'].' '.$p['location'])]; }

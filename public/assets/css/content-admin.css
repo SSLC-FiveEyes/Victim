@@ -1,0 +1,5 @@
+.content-management { max-width: 900px; padding: 28px; }
+.content-management .service-form { display: block; }
+.content-management .service-form input[type=checkbox] { width: auto; min-width: 0; }
+.content-management .remove-form { margin-top: 1.5rem; }
+@media (max-width: 700px) { .content-management { padding: 18px; } }

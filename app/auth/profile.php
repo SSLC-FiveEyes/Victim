@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once dirname(__DIR__).'/bootstrap.php';
+require_once __DIR__.'/contact.php';
 
 final class ProfileProblem extends RuntimeException {
     public function __construct(public readonly array $errors, public readonly string $reason, public readonly int $httpStatus=422) {
@@ -63,4 +64,14 @@ function profile_change_password(array $u, array $input): string {
     $changed=query("UPDATE users SET password_hash=? WHERE id=? AND role='VISITOR' AND account_status='ACTIVE' AND BINARY password_hash=?",[$newHash,$u['id'],$u['password_hash']])->rowCount();
     if (!$changed) { throw new ProfileProblem(['current_password'=>'다른 화면에서 계정이 변경되었습니다. 다시 로그인한 뒤 확인해 주세요.'],'account_changed',409); }
     return $newHash;
+}
+
+function profile_update_contact(array $u, array $input): bool {
+    if ($u['role']!=='VISITOR') { throw new ProfileProblem([],'visitor_only',403); }
+    try { $data=contact_validate($input); } catch (ContactProblem $ex) { throw new ProfileProblem($ex->errors,'invalid_contact'); }
+    $old=contact_values($u);
+    if ($data===$old) { return false; }
+    $changed=query("UPDATE users SET email=?,phone=?,postal_code=?,address=?,address_detail=? WHERE id=? AND role='VISITOR' AND account_status='ACTIVE' AND BINARY password_hash=?",[$data['email'],$data['phone'],$data['postal_code'],$data['address'],$data['address_detail'],$u['id'],$u['password_hash']])->rowCount();
+    if (!$changed) { throw new ProfileProblem(['email'=>'계정 상태가 변경되었습니다. 다시 로그인해 주세요.'],'account_changed',409); }
+    return true;
 }

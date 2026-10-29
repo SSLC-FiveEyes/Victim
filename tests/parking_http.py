@@ -102,7 +102,7 @@ try:
     check(quote[0] == 200 and '1,500원' in quote[1] and 'request_key' in quote[1], 'Form → time and compact-price quote')
     key = field(quote[1], 'request_key')
     result, rid, _ = a.create(entry, end, key=key, vehicle='compact', estimated_fee=0)
-    check(result[0] == 200 and rid and '1,500원' in result[1] and '가상 접수확정' in result[1], 'Confirmed with server-calculated fee; client price ignored')
+    check(result[0] == 200 and rid and '1,500원' in result[1] and '신청 접수' in result[1], 'Confirmed with server-calculated fee; client price ignored')
     owners[rid] = a
     duplicate, duplicate_id, _ = a.create(entry, end, key=key, vehicle='compact')
     check(duplicate[0] == 200 and duplicate_id == rid, 'Duplicate key returns the same reservation')
@@ -124,7 +124,7 @@ try:
     # All contenders start together using separate sessions; no inventory settings are changed.
     race_entry, race_exit = day + 'T15:00', day + 'T16:00'
     race_quote = a.request('/reservations/?' + urllib.parse.urlencode({'id': 5, 'quote': 1, 'entry_at': race_entry, 'exit_at': race_exit, 'vehicle_type': 'standard'}))[1]
-    available = int(re.search(r'최소 잔여 가상 정원: <strong>(\d+)대', race_quote).group(1))
+    available = int(re.search(r'최소 신청 가능 수량: <strong>(\d+)대', race_quote).group(1))
     check(0 < available <= 8, 'Bounded race has known available capacity')
     racers = [Client('visitor_a' if i % 2 == 0 else 'visitor_b') for i in range(available + 2)]
     barrier = threading.Barrier(len(racers))
@@ -142,7 +142,7 @@ try:
         if item_id:
             check(client.cancel(item_id)[0] == 200, 'Race fixture cancellation ' + str(item_id))
     restored = a.request('/reservations/?' + urllib.parse.urlencode({'id': 5, 'quote': 1, 'entry_at': race_entry, 'exit_at': race_exit, 'vehicle_type': 'standard'}))[1]
-    check(f'최소 잔여 가상 정원: <strong>{available}대' in restored, 'All cancelled slots restored exactly')
+    check(f'최소 신청 가능 수량: <strong>{available}대' in restored, 'All cancelled slots restored exactly')
 
     # A nonparking offer keeps the original date/quantity workflow.
     generic_date = (dt.date.fromisoformat(day) + dt.timedelta(days=1)).isoformat()

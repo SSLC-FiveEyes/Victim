@@ -105,7 +105,7 @@ def main():
         manifest['checks'].append(label); save()
 
     def register(client, suffix, **overrides):
-        fields = {'username': prefix + '_' + suffix, 'display_name': '합성회원_' + run + '_' + suffix, 'password': password, 'password_confirmation': password, 'agree': '1', 'csrf': csrf(client.request('/register.php')[1])}
+        fields = {'username': prefix + '_' + suffix, 'display_name': '합성회원_' + run + '_' + suffix, 'password': password, 'password_confirmation': password, 'question_key': 'imaginary_word', 'question_answer': 'SyntheticAnswer', 'email': 'visitor@haneul.example', 'phone': '010-0000-1234', 'postal_code': '00000', 'address': '가상 하늘시 공항로 10', 'address_detail': '가상 101동', 'agree': '1', 'csrf': csrf(client.request('/register.php')[1])}
         fields.update(overrides)
         manifest['attempts'].append({'username': fields['username'], 'display_name': fields['display_name']}); save()
         return client.request('/register.php', fields)
@@ -116,8 +116,8 @@ def main():
         anonymous = Client(base)
         status, body, _ = anonymous.request('/register.php')
         inputs = Inputs(body).fields
-        check(status == 200 and {'username','display_name','password','password_confirmation','agree','csrf'} <= inputs.keys(), 'Registration form exposes agreed inputs')
-        check(not ({'email','phone','telephone','role','department_id','company_id'} & inputs.keys()), 'Registration form collects no contacts or workforce privilege')
+        check(status == 200 and {'username','display_name','password','password_confirmation','email','phone','postal_code','address','address_detail','agree','csrf'} <= inputs.keys(), 'Registration form exposes agreed inputs')
+        check(not ({'role','department_id','company_id'} & inputs.keys()) and '실제 정보가 아닌 가상의 정보' in body, 'Registration requests fictional contacts and no workforce privilege')
         check(anonymous.request('/account/')[0] == 302, 'Anonymous account page requires login')
         invalid = [
             {'username': '1' + prefix + '_bad01'},
@@ -130,6 +130,10 @@ def main():
             {'password': '암호Test123456', 'password_confirmation': '암호Test123456'},
             {'password_confirmation': password + 'x'},
             {'agree': ''},
+            {'email': 'real@example.com'},
+            {'phone': '010-1234-5678'},
+            {'postal_code': '12345'},
+            {'address': ''},
         ]
         for i, fields in enumerate(invalid):
             response = register(Client(base), 'bad' + str(i + 1), **fields)
@@ -154,6 +158,7 @@ def main():
             manifest['created_user_ids'].append(u['id'])
             check(u['username'] in (prefix + '_a', prefix + '_b') and u['role'] == 'VISITOR' and u['department_id'] is None and u['company_id'] is None and u['account_status'] == 'ACTIVE', 'Server-fixed visitor identity for user ' + str(u['id']))
             check(u['password_matches'] and not u['password_is_plaintext'], 'Stored password is verified through hash for user ' + str(u['id']))
+            check(u['contact_matches'], 'Fictional contact and address are stored for user ' + str(u['id']))
         check(state['baseline_preserved'], 'All existing account fields and password hashes preserved')
         before_session = a.session_id()
         check(a.login(prefix + '_a', password)[0] == 303, 'New account logs in with normalized username')

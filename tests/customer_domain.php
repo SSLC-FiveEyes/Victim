@@ -10,7 +10,11 @@ function customer_check(bool $condition,string $label): void {
 }
 $values=ticket_form_values(['category'=>'이용 문의','title'=>'  합성 문의 제목  ','body'=>"첫 줄\n둘째 줄"]);
 customer_check(ticket_form_errors($values)===[],'Valid inquiry passes without database access');
+customer_check(ticket_categories()['공개자료 문의']===2 && ticket_form_errors(ticket_form_values(['category'=>'공개자료 문의','title'=>'목록 이용 문의','body'=>'자료를 찾고 있습니다.']))===[],'Public data questions are routed to operating support');
 customer_check($values['title']==='합성 문의 제목' && $values['body']==="첫 줄\n둘째 줄",'Re-render values preserve meaningful input and line breaks');
+customer_check($values['visibility']==='private','Existing clients default to private visibility');
+customer_check(ticket_form_errors(ticket_form_values(['category'=>'이용 문의','title'=>'공개 문의','body'=>'내용','visibility'=>'public']))===[],'Public visibility is accepted');
+customer_check(isset(ticket_form_errors(ticket_form_values(['category'=>'이용 문의','title'=>'문의','body'=>'내용','visibility'=>'invalid']))['visibility']),'Unknown visibility is rejected');
 $values=ticket_form_values(['category'=>'이용 문의','title'=>'남겨야 하는 제목','body'=>'']);
 customer_check(isset(ticket_form_errors($values)['body']) && $values['title']==='남겨야 하는 제목','Missing body does not discard the entered title');
 $values=ticket_form_values(['category'=>['시설 불편'],'title'=>['제목'],'body'=>['내용']]);
