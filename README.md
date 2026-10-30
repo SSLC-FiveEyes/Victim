@@ -104,6 +104,14 @@ python3 tests/smoke.py --mode legacy-authz
 
 Mac ARM64에서의 실행 확인은 VM 서버의 CPU·NIC·pfSense 경유 확인을 대신하지 않습니다. 공식 멀티아키텍처 이미지의 digest를 고정했으며, 서버에서는 같은 Dockerfile을 해당 CPU에서 빌드합니다.
 
+### 공항 이용 안내 챗봇
+
+공개 안내와 게시물을 근거로 관련 페이지를 연결합니다. 대화 내용은 사이트 DB에 저장하지 않으며, 회원정보·비밀 문의·협력업체 문서는 검색하지 않습니다. 기본 `AIRPORT_CHATBOT_MODE=mock`은 API 호출 없이 화면과 검색을 확인하는 모의 응답입니다. 모의 응답은 실제 Claude 답변이 아닙니다.
+
+실제 Claude 연동을 사용할 때는 서버의 Git에 포함되지 않는 `.env`에 `AIRPORT_CHATBOT_MODE=claude`, `ANTHROPIC_API_KEY`, 필요시 `AIRPORT_CHATBOT_MODEL`을 설정하고 웹 컨테이너를 다시 시작합니다. 기본 모델은 `claude-haiku-5-5`입니다. 키를 코드·채팅·로그에 넣지 말고 해당 API 계정의 비용 제한과 사용량을 확인하세요. 질문과 답변 생성에 필요한 공개자료 일부는 Anthropic으로 전송되며 제공사의 보관 정책이 적용됩니다. 인터넷 연결 및 유효한 별도 API 자격 증명이 필요합니다. 챗봇은 예약·결제·계정 변경을 수행하지 않습니다.
+
+기존 데이터 환경에서는 DB와 업로드 파일을 백업하고 `AIRPORT_AUTO_SEED=0`을 유지하세요. 웹 컨테이너 갱신만으로 기존 DB나 파일이 다른 컴퓨터와 동기화되지는 않습니다. `docker compose down -v`는 DB 볼륨을 삭제하므로 사용하지 않습니다.
+
 ## 버전 관리
 
 현재 개발 브랜치는 `feat/airport-portal`입니다. 기존 `main`을 변경하거나 병합하지 않습니다.

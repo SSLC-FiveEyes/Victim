@@ -12,6 +12,9 @@ services:
       AIRPORT_DEMO_PASSWORD: ${AIRPORT_DEMO_PASSWORD:-LabDemo!2026}
       AIRPORT_AUTO_SEED: ${AIRPORT_AUTO_SEED:-1}
       AIRPORT_LAB_MODE: ${AIRPORT_LAB_MODE:-baseline}
+      AIRPORT_CHATBOT_MODE: ${AIRPORT_CHATBOT_MODE:-mock}
+      AIRPORT_CHATBOT_MODEL: ${AIRPORT_CHATBOT_MODEL:-claude-haiku-5-5}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     volumes:
       - ./storage:/var/www/airport/storage
     depends_on:

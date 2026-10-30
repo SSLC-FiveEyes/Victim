@@ -4,7 +4,7 @@ require_once APP_ROOT.'/app/views/editorial.php';
 require_once APP_ROOT.'/app/post_attachments.php';
 require_once APP_ROOT.'/app/views/post-data-links.php';
 $categories=public_categories(); $category=(string)($_GET['category']??'입찰'); if(!in_array($category,$categories,true)) { $category='입찰'; }
-$q=limited_text($_GET['q']??'',100); $id=(int)($_GET['id']??0); $key=limited_text($_GET['key']??'',80);
+$q=limited_text($_GET['q']??'',100); $page=max(1,min(1000,(int)($_GET['page']??1))); $id=(int)($_GET['id']??0); $key=limited_text($_GET['key']??'',80);
 $post=$id?query('SELECT * FROM public_posts WHERE id=?',[$id])->fetch():null;
 if($key!=='') {
     $requested=editorial_feature($key);
@@ -29,9 +29,9 @@ sub_hero('열린 정보','공정한 기회와 투명한 정보로 함께 성장�
 <?php endif;?>
 <?php if($attachments):?><section class="editorial-section" aria-labelledby="post-attachments"><h3 id="post-attachments">첨부파일</h3><ul class="editorial-downloads"><?php foreach($attachments as $attachment):?><li><a href="<?=e($attachment['path'])?>" download="<?=e($attachment['label'])?>"><?=icon('download',20)?> <span><?=e($attachment['label'])?></span><small><?=e($attachment['format'])?> · <?=number_format($attachment['size'])?> KB · 다운로드</small></a></li><?php endforeach;?></ul></section><?php endif;?>
 <?php render_post_data_links($post);?>
-<a class="button button-outline" href="?category=<?=urlencode($category)?>">목록으로</a></article>
+<a class="button button-outline" href="?<?=e(http_build_query(['category'=>$category,'q'=>$q,'page'=>$page]))?>">목록으로</a></article>
 <?php else:
-$page=max(1,min(1000,(int)($_GET['page']??1))); $total=(int)query('SELECT COUNT(*) FROM public_posts WHERE category=? AND title LIKE ?',[$category,'%'.$q.'%'])->fetchColumn();
+$total=(int)query('SELECT COUNT(*) FROM public_posts WHERE category=? AND title LIKE ?',[$category,'%'.$q.'%'])->fetchColumn();
 $pages=max(1,(int)ceil($total/10)); $page=min($page,$pages); $offset=($page-1)*10;
 $rows=query('SELECT * FROM public_posts WHERE category=? AND title LIKE ? ORDER BY published_on DESC,id DESC LIMIT 10 OFFSET '.$offset,[$category,'%'.$q.'%'])->fetchAll();
 $relatedByCategory=[
@@ -48,6 +48,6 @@ $relatedByCategory=[
 ?>
 <div class="editorial-type-index"><strong><?=e($category)?> 관련 안내</strong><div><?php foreach($relatedByCategory[$category]??[] as [$label,$url]):?><a href="<?=e($url)?>"><?=e($label)?> →</a><?php endforeach;?></div></div>
 <div class="list-tools"><p><?=e($category)?> 자료 <strong><?=$total?></strong>건</p><form class="search-form"><input type="hidden" name="category" value="<?=e($category)?>"><label for="q" class="sr-only">공개자료 검색</label><input id="q" name="q" value="<?=e($q)?>" placeholder="제목으로 검색"><button class="button">검색</button></form></div>
-<div class="table-wrap"><table><thead><tr><th scope="col">상태</th><th scope="col">제목</th><th scope="col">게시일</th><th scope="col">안내 종료일</th></tr></thead><tbody><?php foreach($rows as $row):?><tr><td><span class="badge"><?=e(public_post_status($row))?></span></td><td><a class="table-title" href="?id=<?=$row['id']?>"><?=e($row['title'])?></a></td><td class="nowrap"><?=e($row['published_on'])?></td><td class="nowrap"><?=e($row['closes_on']??'—')?></td></tr><?php endforeach;?><?php if(!$rows):?><tr><td colspan="4" class="empty">검색 결과가 없습니다.</td></tr><?php endif;?></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">상태</th><th scope="col">제목</th><th scope="col">게시일</th><th scope="col">안내 종료일</th></tr></thead><tbody><?php foreach($rows as $row):?><tr><td><span class="badge"><?=e(public_post_status($row))?></span></td><td><a class="table-title" href="?<?=e(http_build_query(['id'=>$row['id'],'category'=>$category,'q'=>$q,'page'=>$page]))?>"><?=e($row['title'])?></a></td><td class="nowrap"><?=e($row['published_on'])?></td><td class="nowrap"><?=e($row['closes_on']??'—')?></td></tr><?php endforeach;?><?php if(!$rows):?><tr><td colspan="4" class="empty">검색 결과가 없습니다.</td></tr><?php endif;?></tbody></table></div>
 <nav class="pagination" aria-label="목록 페이지"><?php for($i=1;$i<=$pages;$i++):?><a <?=$i===$page?'aria-current="page" class="selected"':''?> href="?<?=e(http_build_query(['category'=>$category,'q'=>$q,'page'=>$i]))?>"><?=$i?></a><?php endfor;?></nav><section class="info-box"><h3>공개자료 이용 안내</h3><p>가상 공고와 절차 안내를 제공합니다. 실제 입찰 참가·지원서 제출·정보공개청구·전자결제는 접수하지 않습니다. 공개 첨부와 비공개 업체 보고서는 별도로 관리합니다.</p></section>
 <?php endif;?></main><?php page_footer(); ?>
