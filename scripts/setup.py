@@ -13,5 +13,14 @@ if not env.exists():
     print('Created local .env (database passwords are not printed).')
 else:
     print('Keeping existing .env.')
-for directory in ['logs', 'documents', 'public-content', 'public-post-files', 'sessions']:
+operator_env = root / 'config' / 'mock-sms.local.env'
+try:
+    # Exclusive creation keeps an existing operator password and avoids races.
+    with operator_env.open('x', encoding='utf-8') as file:
+        file.write('MOCK_SMS_OPERATOR_PASSWORD=' + secrets.token_urlsafe(24) + '\n')
+    operator_env.chmod(0o600)
+    print('Created local virtual inbox password in config/mock-sms.local.env.')
+except FileExistsError:
+    print('Keeping existing virtual inbox password.')
+for directory in ['logs', 'documents', 'public-content', 'public-post-files', 'sessions', 'mock-sms']:
     (root / 'storage' / directory).mkdir(parents=True, exist_ok=True)

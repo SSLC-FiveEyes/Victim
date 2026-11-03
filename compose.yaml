@@ -2,6 +2,7 @@ name: victim-portal
 services:
   web:
     build: .
+    image: victim-portal-web
     ports:
       - "${AIRPORT_BIND_IP:-127.0.0.1}:${AIRPORT_WEB_PORT:-8088}:80"
     environment:
@@ -12,8 +13,8 @@ services:
       AIRPORT_DEMO_PASSWORD: ${AIRPORT_DEMO_PASSWORD:-LabDemo!2026}
       AIRPORT_AUTO_SEED: ${AIRPORT_AUTO_SEED:-1}
       AIRPORT_LAB_MODE: ${AIRPORT_LAB_MODE:-baseline}
-      AIRPORT_MFA_ENABLED: ${AIRPORT_MFA_ENABLED:-0}
-      AIRPORT_MFA_METHOD: ${AIRPORT_MFA_METHOD:-totp}
+      AIRPORT_MFA_ENABLED: ${AIRPORT_MFA_ENABLED:-1}
+      AIRPORT_MFA_METHOD: ${AIRPORT_MFA_METHOD:-mock-sms}
       AIRPORT_SESSION_NAME: ${AIRPORT_SESSION_NAME:-AIRPORT_SESSION}
       AIRPORT_MFA_SECRET_FILE: ${AIRPORT_MFA_SECRET_FILE:-/var/www/airport/storage/mfa-secrets.json}
       AIRPORT_CHATBOT_MODE: ${AIRPORT_CHATBOT_MODE:-mock}
@@ -29,6 +30,28 @@ services:
       interval: 15s
       timeout: 5s
       retries: 5
+  mock-auth-inbox:
+    image: victim-portal-web
+    entrypoint: ["php"]
+    command: ["-S", "0.0.0.0:8080", "-t", "/inbox"]
+    user: "33:33"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:${AIRPORT_MOCK_INBOX_PORT:-59377}:8080"
+    env_file:
+      - ./config/mock-sms.local.env
+    environment:
+      MOCK_APPROVAL_STORE_FILE: /approval-store.php
+    volumes:
+      - ./storage/mock-sms:/messages
+      - ./tools/mock-sms-inbox:/inbox:ro
+      - ./app/auth/mock-approval-store.php:/approval-store.php:ro
+    depends_on:
+      web:
+        condition: service_healthy
+    networks: [mock-auth-operator]
   db:
     image: mysql:8.4.13@sha256:76f0358884cb92d9a086d24e5671c38048d3fef40f2588703d73eb55392d6b69
     environment:
@@ -46,3 +69,5 @@ services:
     mem_limit: 768m
 volumes:
   mysql-data:
+networks:
+  mock-auth-operator:
