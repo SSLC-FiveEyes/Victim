@@ -1,5 +1,6 @@
 <?php
 require_once dirname(__DIR__).'/app/views/layout.php';
+require_once APP_ROOT.'/app/auth/mfa.php';
 start_app_session();
 $current=user();
 if (isset($_GET['next']) && ($next=safe_login_return($_GET['next']))) { $_SESSION['login_return_to']=$next; }
@@ -11,7 +12,18 @@ if($_SERVER['REQUEST_METHOD']==='POST') {
     $stmt=query('SELECT u.*,c.contract_status FROM users u LEFT JOIN companies c ON c.id=u.company_id WHERE u.username=? LIMIT 1',[$username]); $u=$stmt->fetch();
     $allowed=$u && $u['account_status']!=='DISABLED' && ($u['role']!=='CONTRACTOR'||$u['contract_status']==='ACTIVE');
     if($allowed && password_verify($password,$u['password_hash'])) {
-        session_regenerate_id(true); $_SESSION['user_id']=(int)$u['id']; $_SESSION['credential_stamp']=hash('sha256',$u['password_hash']); unset($GLOBALS['app_user']); user();
+        if(mfa_enabled()) {
+            try { if(mfa_method()==='mock-sms') { mock_sms_directory(); } else { mfa_secret_for((int)$u['id']); } }
+            catch(Throwable $ex) {
+                audit('mfa_challenge','denied',['object_type'=>'user','object_id'=>(int)$u['id'],'reason'=>'configuration_unavailable','http_status'=>503]);
+                abort_page(503,'추가 인증을 시작할 수 없습니다','잠시 후 다시 시도하거나 관리자에게 문의해 주세요.');
+            }
+            session_regenerate_id(true); $_SESSION['csrf']=bin2hex(random_bytes(24));
+            mfa_begin($_SESSION,$u,time(),session_id()); unset($GLOBALS['app_user']);
+            audit('mfa_challenge','issued',['object_type'=>'user','object_id'=>(int)$u['id'],'reason'=>'password_verified','http_status'=>303]);
+            redirect_to('/mfa.php');
+        }
+        session_regenerate_id(true); mfa_password_only_session($_SESSION,$u); unset($GLOBALS['app_user']); user();
         $next=safe_login_return($_SESSION['login_return_to']??null); unset($_SESSION['login_return_to']);
         audit('login','success',['http_status'=>303]); redirect_to($next??home_for($u));
     }

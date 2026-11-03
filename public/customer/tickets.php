@@ -1,6 +1,7 @@
 <?php
 require_once dirname(__DIR__,2).'/app/views/layout.php';
 require_once APP_ROOT.'/app/customer.php';
+require_once APP_ROOT.'/app/customer-photos.php';
 require_once APP_ROOT.'/app/customer-form.php';
 $u=customer_user(); $id=(int)($_GET['id']??0); $ticket=null;
 if($id) {
@@ -16,7 +17,7 @@ sub_hero($u['role']==='STAFF'?'고객 문의 처리':'나의 고객의 소리',$
 <main id="main" class="container content-section">
 <nav class="section-links" aria-label="고객 서비스"><a href="<?=e(home_for($u))?>"><?=$u['role']==='STAFF'?'직원 업무 현황':'나의 이용내역'?></a><a href="/customer/board.php">고객의 소리 게시판</a><a href="/customer/tickets.php" <?=!$ticket&&!isset($_GET['new'])?'aria-current="page"':''?>><?=$u['role']==='STAFF'?'담당 문의 목록':'나의 문의 목록'?></a><a href="/customer/#faq">자주 묻는 질문</a><?php if($u['role']==='VISITOR'):?><a href="/account/reservations.php">나의 신청 내역</a><?php endif;?></nav>
 <?php if($ticket):?>
-<article class="notice-detail"><span class="category"><?=e($ticket['category'])?> · <?=$ticket['is_public']?'공개글':'비밀글'?></span><h2><?=e($ticket['title'])?></h2><p class="muted">접수번호 HCS-<?=sprintf('%04d',$id)?> · <?=e($ticket['department_name'])?> · <?=e($ticket['created_at'])?> · <?=e(ticket_status_label($ticket['status']))?></p><?php if($ticket['category']==='공개자료 문의'):?><p class="muted">공개자료 이용 문의로 접수되었으며 법정 정보공개청구가 아닙니다.</p><?php endif;?><div class="article-body"><?=nl2br(e($ticket['body']))?></div>
+<article class="notice-detail"><span class="category"><?=e($ticket['category'])?> · <?=$ticket['is_public']?'공개글':'비밀글'?></span><h2><?=e($ticket['title'])?></h2><p class="muted">접수번호 HCS-<?=sprintf('%04d',$id)?> · <?=e($ticket['department_name'])?> · <?=e($ticket['created_at'])?> · <?=e(ticket_status_label($ticket['status']))?></p><?php if($ticket['category']==='공개자료 문의'):?><p class="muted">공개자료 이용 문의로 접수되었으며 법정 정보공개청구가 아닙니다.</p><?php endif;?><div class="article-body"><?=nl2br(e($ticket['body']))?></div><?php render_customer_photo_links((int)$ticket['id']); ?>
 <?php if($ticket['reply']!==null):?><section class="info-box"><h3>담당 부서 답변</h3><p><?=nl2br(e($ticket['reply']))?></p><small><?=e($ticket['answered_at'])?></small></section>
 <?php elseif($u['role']==='STAFF'):?><form class="service-form" method="post" action="/customer/action.php"><input type="hidden" name="csrf" value="<?=e(csrf_token())?>"><input type="hidden" name="action" value="reply"><input type="hidden" name="id" value="<?=$id?>"><label for="reply">담당 부서 답변</label><?php if($ticket['is_public']):?><p class="muted">이 문의는 공개글입니다. 답변도 누구나 볼 수 있으므로 개인정보를 포함하지 마세요.</p><?php endif;?><textarea id="reply" name="reply" maxlength="5000" rows="6" required></textarea><button class="button">답변 등록</button></form><?php else:?><section class="info-box"><h3>담당 부서가 확인하고 있습니다</h3><p>답변이 등록되면 이 화면에서 확인할 수 있습니다. 추가 설명이 필요하면 새 문의에 접수번호를 적어 주세요.</p></section><?php endif;?>
 <a class="button button-outline" href="/customer/tickets.php">문의 목록</a><?php if($u['role']==='VISITOR'):?> <a class="button button-outline" href="/customer/tickets.php?new=1">새 문의 작성</a><?php endif;?></article>

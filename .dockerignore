@@ -6,3 +6,7 @@ tests
 docs
 *.log
 __pycache__
+
+# Never bake local operator credentials or enrollment secrets into an image.
+config/*.local.env
+config/mfa-secrets.json

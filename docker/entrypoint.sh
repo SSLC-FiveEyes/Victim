@@ -1,7 +1,8 @@
 #!/bin/sh
 set -eu
-mkdir -p storage/logs storage/documents storage/public-content storage/public-post-files storage/public-videos storage/sessions
+mkdir -p storage/logs storage/documents storage/public-content storage/public-post-files storage/public-videos storage/sessions storage/customer-ticket-files storage/mock-sms
 chown -R www-data:www-data storage
+chmod 700 storage/mock-sms
 php scripts/migrate.php
 if [ "${AIRPORT_AUTO_SEED:-0}" = 1 ]; then
     # Import guides only on a completely empty, freshly migrated database.

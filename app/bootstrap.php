@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/auth/session.php';
+require_once __DIR__ . '/auth/mfa.php';
 
 date_default_timezone_set('Asia/Seoul');
 define('APP_ROOT', dirname(__DIR__));
@@ -47,6 +48,9 @@ function user(): ?array {
     if ($u && ($u['account_status'] === 'DISABLED' || ($u['role'] === 'CONTRACTOR' && $u['contract_status'] !== 'ACTIVE'))) {
         $_SESSION = []; $u = false;
     }
+    if ($u && mfa_enabled() && !mfa_session_verified($_SESSION,$u,time())) {
+        unset($_SESSION['user_id'],$_SESSION['credential_stamp'],$_SESSION['mfa_verified']); $u=false;
+    }
     $GLOBALS['app_user'] = $u ?: null;
     return $GLOBALS['app_user'];
 }
@@ -62,6 +66,11 @@ function safe_login_return(mixed $value): ?string {
 function login_required(): array {
     $u = user();
     if (!$u) {
+        if (mfa_enabled() && isset($_SESSION['mfa_pending'])) {
+                audit('mfa_access','denied',['object_type'=>'user','object_id'=>(int)$_SESSION['mfa_pending']['user_id'],'reason'=>'mfa_required','http_status'=>302]);
+            if (($_SERVER['REQUEST_METHOD']??'')==='GET' && ($next=safe_login_return($_SERVER['REQUEST_URI']??null))) { $_SESSION['login_return_to']=$next; }
+            header('Location: /mfa.php',true,302); exit;
+        }
         if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && ($next=safe_login_return($_SERVER['REQUEST_URI'] ?? null))) {
             start_app_session(); $_SESSION['login_return_to']=$next;
         }

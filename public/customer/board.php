@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once dirname(__DIR__,2).'/app/views/layout.php';
 require_once APP_ROOT.'/app/customer.php';
+require_once APP_ROOT.'/app/customer-photos.php';
 $id=filter_var($_GET['id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]])?:0;
 $filters=ticket_list_filters($_GET);
 $base=['q'=>$filters['q'],'status'=>$filters['status'],'page'=>$filters['page']];
@@ -15,7 +16,7 @@ page_header('고객의 소리','customer');sub_hero('고객의 소리','공항 �
 <main id="main" class="container content-section">
 <nav class="section-links" aria-label="고객 서비스"><a href="/customer/">고객참여 안내</a><a href="/customer/board.php" aria-current="page">고객의 소리 게시판</a><a href="/customer/tickets.php">나의 문의·답변</a><a href="/customer/#faq">자주 묻는 질문</a></nav>
 <?php if($ticket): ?>
-<article class="notice-detail"><span class="category"><?=e($ticket['category'])?> · 공개글</span><h2><?=e($ticket['title'])?></h2><p class="muted">접수번호 HCS-<?=sprintf('%04d',(int)$ticket['id'])?> · <?=e($ticket['department_name'])?> · <?=e(substr($ticket['created_at'],0,10))?> · <?=e(ticket_status_label($ticket['status']))?></p><div class="article-body"><?=nl2br(e($ticket['body']))?></div><?php if($ticket['reply']!==null):?><section class="info-box"><h3>담당 부서 답변</h3><p><?=nl2br(e($ticket['reply']))?></p><small><?=e($ticket['answered_at'])?></small></section><?php else:?><section class="info-box"><h3>담당 부서가 확인하고 있습니다</h3><p>답변이 등록되면 이곳에서 확인할 수 있습니다.</p></section><?php endif;?><a class="button button-outline" href="<?=e($return)?>">목록으로</a> <a class="button" href="/customer/tickets.php?new=1">문의 작성</a></article>
+<article class="notice-detail"><span class="category"><?=e($ticket['category'])?> · 공개글</span><h2><?=e($ticket['title'])?></h2><p class="muted">접수번호 HCS-<?=sprintf('%04d',(int)$ticket['id'])?> · <?=e($ticket['department_name'])?> · <?=e(substr($ticket['created_at'],0,10))?> · <?=e(ticket_status_label($ticket['status']))?></p><div class="article-body"><?=nl2br(e($ticket['body']))?></div><?php render_customer_photo_links((int)$ticket['id']); ?><?php if($ticket['reply']!==null):?><section class="info-box"><h3>담당 부서 답변</h3><p><?=nl2br(e($ticket['reply']))?></p><small><?=e($ticket['answered_at'])?></small></section><?php else:?><section class="info-box"><h3>담당 부서가 확인하고 있습니다</h3><p>답변이 등록되면 이곳에서 확인할 수 있습니다.</p></section><?php endif;?><a class="button button-outline" href="<?=e($return)?>">목록으로</a> <a class="button" href="/customer/tickets.php?new=1">문의 작성</a></article>
 <?php else:
 $where='is_public=1';$args=[];
 if($filters['status']!=='') { $where.=' AND status=?';$args[]=$filters['status']; }

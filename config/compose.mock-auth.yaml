@@ -1,0 +1,30 @@
+# From the repository root:
+# docker compose -f compose.yaml -f config/compose.mock-auth.yaml up -d --no-deps web mock-auth-inbox
+# Local mock authentication only. Prepare config/mock-sms.local.env with a random
+# MOCK_SMS_OPERATOR_PASSWORD (16+ characters); do not commit it.
+services:
+  web:
+    environment:
+      AIRPORT_MFA_ENABLED: "1"
+      AIRPORT_MFA_METHOD: mock-sms
+  mock-auth-inbox:
+    image: victim-portal-web
+    entrypoint: ["php"]
+    command: ["-S", "0.0.0.0:8080", "-t", "/inbox"]
+    user: "33:33"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:${AIRPORT_MOCK_INBOX_PORT:-59377}:8080"
+    env_file:
+      - ./config/mock-sms.local.env
+    environment:
+      MOCK_APPROVAL_STORE_FILE: /approval-store.php
+    volumes:
+      - ./storage/mock-sms:/messages
+      - ./tools/mock-sms-inbox:/inbox:ro
+      - ./app/auth/mock-approval-store.php:/approval-store.php:ro
+    networks: [mock-auth-operator]
+networks:
+  mock-auth-operator:

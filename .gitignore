@@ -28,3 +28,13 @@ test-results/
 *.key
 id_rsa
 id_ed25519
+
+# Private user attachments and MFA state/credentials
+storage/customer-ticket-files/
+storage/mfa-replay/
+storage/mfa-secrets*
+config/mfa-secrets.json
+
+# Local-only simulated SMS deliveries and operator credentials
+storage/mock-sms/
+config/mock-sms.local.env
