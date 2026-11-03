@@ -21,7 +21,7 @@
       <div class="hac-chat-messages" id="hac-chat-messages" aria-live="polite" aria-relevant="additions"></div>
     </div>
     <div class="hac-chat-bottom">
-      <p class="hac-chat-privacy">질문은 답변 생성을 위해 외부 AI 서비스에 전달될 수 있습니다. 개인정보는 입력하지 말아 주세요. 대화 내용은 사이트에 저장되지 않습니다.</p>
+      <p class="hac-chat-privacy"><?php if ((getenv('AIRPORT_CHATBOT_MODE') ?: 'mock') === 'ollama'): ?>질문과 공개 안내자료를 내부 AI 서비스에서 처리합니다.<?php elseif (getenv('AIRPORT_CHATBOT_MODE') === 'claude'): ?>질문은 답변 생성을 위해 외부 AI 서비스에 전달됩니다.<?php else: ?>공개 안내자료를 검색해 답변합니다.<?php endif; ?> 개인정보는 입력하지 말아 주세요. 대화 내용은 사이트에 저장되지 않습니다.</p>
       <form class="hac-chat-form" id="hac-chat-form">
         <label class="sr-only" for="hac-chat-input">궁금한 내용 입력</label>
         <textarea id="hac-chat-input" name="message" rows="1" maxlength="300" placeholder="궁금한 내용을 입력해 주세요" required></textarea>

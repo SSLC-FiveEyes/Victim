@@ -4,7 +4,7 @@ require_once dirname(__DIR__,2).'/app/bootstrap.php';
 require_once APP_ROOT.'/app/chatbot.php';
 header('Content-Type: application/json; charset=utf-8');
 $mode=getenv('AIRPORT_CHATBOT_MODE') ?: 'mock';
-if (!in_array($mode,['mock','claude'],true)) { $mode='claude'; }
+if (!in_array($mode,['mock','claude','ollama'],true)) { $mode='claude'; }
 $publicMode=$mode==='mock'?'mock':'live';
 $reply=static function(int $http,array $data): never { http_response_code($http); echo json_encode($data,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_INVALID_UTF8_SUBSTITUTE); exit; };
 $fail=static function(int $http,string $error,string $answer) use ($reply,$publicMode): never {
@@ -36,6 +36,7 @@ try {
     if (!$items) { audit('chatbot_request','success',['reason'=>'no_results']); $reply(200,['answer'=>'관련 안내를 찾지 못했습니다. 다른 표현으로 질문하거나 통합검색과 고객 문의를 이용해 주세요.','sources'=>[['title'=>'통합검색','url'=>'/search.php'],['title'=>'고객 문의','url'=>'/customer/']],'mode'=>$publicMode,'status'=>'no_results']); }
     $sources=array_map(static fn($item)=>['title'=>$item['title'],'url'=>$item['url']],$items);
     if ($mode==='mock') { $answer="관련 안내를 찾았습니다.\n\n".$items[0]['excerpt']."\n\n자세한 내용은 아래 안내에서 확인해 주세요."; }
+    elseif ($mode==='ollama') { $answer=chatbot_ollama($message,$items); }
     else { $answer=chatbot_claude($message,$items); }
     if (!$answer) { audit('chatbot_request','failure',['reason'=>'provider_unavailable']); $reply(200,['answer'=>'답변 서비스를 일시적으로 이용할 수 없습니다. 아래 관련 안내를 확인하거나 고객 문의를 이용해 주세요.','sources'=>$sources,'mode'=>$publicMode,'status'=>'unavailable']); }
     audit('chatbot_request','success',['reason'=>$mode]);

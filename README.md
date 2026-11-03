@@ -106,6 +106,8 @@ Mac ARM64에서의 실행 확인은 VM 서버의 CPU·NIC·pfSense 경유 확인
 
 ### 공항 이용 안내 챗봇
 
+로컬 모델 연결도 지원합니다. `AIRPORT_CHATBOT_MODE=ollama`, `AIRPORT_OLLAMA_MODEL=gpt-oss:20b`로 설정하면 공개자료를 Mac/내부 Ollama에서 처리합니다. 모델 파일은 Git에 넣지 않으며 각 실행 장비에 별도로 준비합니다. [설정·Mac 검증·복귀 방법](docs/chatbot-ollama-2026-10-30.md)을 참고하세요.
+
 공개 안내와 게시물을 근거로 관련 페이지를 연결합니다. 대화 내용은 사이트 DB에 저장하지 않으며, 회원정보·비밀 문의·협력업체 문서는 검색하지 않습니다. 기본 `AIRPORT_CHATBOT_MODE=mock`은 API 호출 없이 화면과 검색을 확인하는 모의 응답입니다. 모의 응답은 실제 Claude 답변이 아닙니다.
 
 실제 Claude 연동을 사용할 때는 서버의 Git에 포함되지 않는 `.env`에 `AIRPORT_CHATBOT_MODE=claude`, `ANTHROPIC_API_KEY`, 필요시 `AIRPORT_CHATBOT_MODEL`을 설정하고 웹 컨테이너를 다시 시작합니다. 기본 모델은 `claude-haiku-5-5`입니다. 키를 코드·채팅·로그에 넣지 말고 해당 API 계정의 비용 제한과 사용량을 확인하세요. 질문과 답변 생성에 필요한 공개자료 일부는 Anthropic으로 전송되며 제공사의 보관 정책이 적용됩니다. 인터넷 연결 및 유효한 별도 API 자격 증명이 필요합니다. 챗봇은 예약·결제·계정 변경을 수행하지 않습니다.
