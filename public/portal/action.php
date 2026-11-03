@@ -2,7 +2,7 @@
 require_once dirname(__DIR__,2).'/app/bootstrap.php';
 if($_SERVER['REQUEST_METHOD']!=='POST') { header('Allow: POST'); abort_page(405,'지원하지 않는 요청입니다','업무 화면의 제출 버튼을 이용해 주세요.'); }
 $u=workforce_required(); check_csrf(); $action=(string)($_POST['action']??'');
-if(!in_array($action,['create_job','submit_report','approve','reject'],true)) { abort_page(422,'요청을 확인해 주세요','지원하지 않는 업무입니다.'); }
+if(!in_array($action,['create_job','submit_report','approve','reject','add_update'],true)) { abort_page(422,'요청을 확인해 주세요','지원하지 않는 업무입니다.'); }
 $pdo=db(); $savedFile=null;
 try {
     if($action==='create_job') {
@@ -21,6 +21,16 @@ try {
     if(!$j) { abort_page(404,'작업을 찾을 수 없습니다','작업 목록에서 다시 확인해 주세요.'); }
     enforce_job($u,$j,$action);
     $report=''; $upload=null;
+    if($action==='add_update') {
+        $body=limited_text($_POST['body']??'',1200);
+        if($body==='') { abort_page(422,'업무 메모를 작성해 주세요','기록할 내용을 입력한 뒤 다시 시도해 주세요.'); }
+        $type=$u['role']==='STAFF' ? 'HANDOVER' : 'NOTE';
+        $pdo->beginTransaction();
+        query('INSERT INTO job_updates(job_id,actor_id,update_type,body) VALUES(?,?,?,?)',[$id,$u['id'],$type,$body]);
+        $pdo->commit();
+        audit('job_update','success',['object_type'=>'job','object_id'=>$id,'http_status'=>303]);
+        redirect_to('/portal/job.php?id='.$id,'업무 기록을 추가했습니다.');
+    }
     if($action==='submit_report') {
         if($u['role']!=='CONTRACTOR') { abort_page(403,'접근 권한이 없습니다','배정된 협력업체가 결과를 제출할 수 있습니다.'); }
         $report=limited_text($_POST['report_text']??'',10000);
@@ -44,6 +54,7 @@ try {
     if(!$valid) { $pdo->rollBack(); abort_page(409,'업무 상태가 변경되었습니다','현재 상태에서 처리할 수 없습니다. 작업 내용을 새로 확인해 주세요.'); }
     if($action==='submit_report') {
         query('INSERT INTO job_reports(job_id,author_id,report_text) VALUES(?,?,?)',[$id,$u['id'],$report]);
+        query('INSERT INTO job_updates(job_id,actor_id,update_type,body) VALUES(?,?,?,?)',[$id,$u['id'],'REPORT','점검 결과와 첨부자료를 제출했습니다. 담당자 검토를 기다립니다.']);
         if($upload) {
             $stored=bin2hex(random_bytes(20)).'.'.$upload['extension']; $savedFile=APP_ROOT.'/storage/documents/'.$stored;
             if(!move_uploaded_file($upload['tmp_name'],$savedFile)) { throw new RuntimeException('Failed to store report'); }
@@ -53,6 +64,9 @@ try {
     } else {
         $to=$action==='approve'?'APPROVED':'REJECTED'; $event='job_review';
         query('INSERT INTO approval_history(job_id,actor_id,previous_status,new_status,decision) VALUES(?,?,?,?,?)',[$id,$u['id'],$from,$to,$action==='approve'?'APPROVE':'REJECT']);
+        $reviewNote=limited_text($_POST['review_note']??'',1200);
+        $defaultNote=$action==='approve'?'점검 결과를 검토하고 작업을 승인했습니다.':'보완이 필요한 항목을 확인해 재제출을 요청했습니다.';
+        query('INSERT INTO job_updates(job_id,actor_id,update_type,body) VALUES(?,?,?,?)',[$id,$u['id'],'REVIEW',$reviewNote!==''?$reviewNote:$defaultNote]);
     }
     query('UPDATE jobs SET status=? WHERE id=?',[$to,$id]); $pdo->commit();
     audit($event,'success',['object_type'=>'job','object_id'=>$id,'from_status'=>$from,'to_status'=>$to,'http_status'=>303]);

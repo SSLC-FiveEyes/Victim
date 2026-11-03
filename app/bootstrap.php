@@ -140,6 +140,8 @@ function scoped_jobs(array $u, string $status = '', string $search = ''): array 
     return query($sql.' ORDER BY j.updated_at DESC,j.id DESC', $args)->fetchAll();
 }
 function status_label(string $s): string { return ['REGISTERED'=>'접수','ASSIGNED'=>'배정 완료','SUBMITTED'=>'검토 대기','APPROVED'=>'승인 완료','REJECTED'=>'보완 요청'][$s] ?? $s; }
+function handover_label(string $s): string { return ['NOT_REQUIRED'=>'해당 없음','IN_PROGRESS'=>'인수인계 진행','PENDING_ARCHIVE'=>'구형 자료 이관 대기','COMPLETED'=>'인수인계 완료'][$s] ?? $s; }
+function job_update_label(string $type): string { return ['ASSIGNMENT'=>'업무 배정','REPORT'=>'보고서 제출','REVIEW'=>'검토 결과','HANDOVER'=>'인수인계','ARCHIVE'=>'자료 이관','NOTE'=>'업무 메모'][$type] ?? $type; }
 function badge(string $s): string { return '<span class="badge badge-'.strtolower($s).'">'.e(status_label($s)).'</span>'; }
 function limited_text(mixed $v, int $length): string { $v = trim((string)$v); if (mb_strlen($v)>$length) { abort_page(422,'입력 내용을 확인해 주세요','허용된 글자 수를 초과했습니다.'); } return $v; }
 set_exception_handler(function (Throwable $ex): void {

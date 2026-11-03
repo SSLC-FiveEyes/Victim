@@ -1266,8 +1266,19 @@ tbody tr:last-child td {
 }
 .review-actions {
   display:flex;
+  flex-wrap:wrap;
   gap:12px
 }
+.review-actions label,.review-actions textarea { width:100% }
+.job-timeline { border-left:2px solid #d5e1e7; margin:6px 0 24px 8px; padding-left:20px }
+.timeline-entry { position:relative; padding:0 0 20px; font-size:13px }
+.timeline-entry:before { content:''; position:absolute; width:10px; height:10px; border-radius:50%; background:#4b718e; left:-26px; top:5px; border:3px solid #fff }
+.timeline-entry p { margin:5px 0 6px; line-height:1.65 }
+.timeline-entry small { color:var(--muted) }
+.timeline-type { display:inline-block; padding:3px 7px; border-radius:3px; background:#edf3f6; color:#416982; font-size:11px; font-weight:700 }
+.workflow-note { border-top:1px solid var(--line); padding-top:20px }
+.workflow-note textarea { margin:8px 0 10px }
+.archive-notice { display:flex; gap:12px; align-items:center; padding:13px 17px; margin:-12px 0 24px; background:#f8faf8; border:1px solid #dce5d9; font-size:12px; color:#536552 }
 .history-item {
   display:flex;
   gap:20px;

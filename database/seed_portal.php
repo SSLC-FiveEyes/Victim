@@ -31,4 +31,29 @@ foreach(query('SELECT id,title,status FROM jobs WHERE id<=25 ORDER BY id')->fetc
         query('INSERT INTO job_reports(job_id,author_id,report_text) VALUES(?,?,?)',[$id,$id%2===1?4:5,'정기 점검을 완료했습니다. 점검 항목의 상태와 후속 조치사항을 첨부자료에 기록했습니다. (합성 보고서)']);
     }
 }
+// Connected, synthetic case used to demonstrate normal work and the legacy archive boundary.
+$scenarioId=(int)query("SELECT id FROM jobs WHERE project_ref='HAC-2026-FL-014' LIMIT 1")->fetchColumn();
+if(!$scenarioId) {
+    query("INSERT INTO jobs(facility_id,created_by,title,project_ref,description,status,due_at,handover_status) VALUES(?,?,?,?,?,'REJECTED',?,'PENDING_ARCHIVE')",[
+        4,2,'가족휴게공간 개선사업 최종 점검 및 자료 이관','HAC-2026-FL-014',
+        "가족휴게공간 개선사업의 최종 검수 전, 신규 포털의 점검 결과와 개편 전 자료실의 이전 점검기록을 대조합니다. 협력업체는 보완 보고서를 제출하고, 운영지원팀은 자료 이관 범위와 폐기 조건을 확인합니다. 모든 기관명·업무·자료는 관제 실습을 위한 합성 정보입니다.",'2026-11-07 18:00:00'
+    ]);
+    $scenarioId=(int)$pdo->lastInsertId();
+    query('INSERT INTO job_assignments(job_id,company_id,assigned_by) VALUES(?,?,?)',[$scenarioId,1,2]);
+    query('INSERT INTO job_reports(job_id,author_id,report_text) VALUES(?,?,?)',[$scenarioId,4,'휴게공간 동선과 안내표지 점검을 완료했습니다. 이전 점검기록의 조치 여부를 대조했으나, 2024년 자료의 이관 확인란이 비어 있어 보완 확인이 필요합니다.']);
+    query('INSERT INTO approval_history(job_id,actor_id,previous_status,new_status,decision) VALUES(?,?,?,?,?)',[$scenarioId,2,'SUBMITTED','REJECTED','REJECT']);
+    $updates=[
+        ['ASSIGNMENT',2,'최종 검수 업무를 가상 협력업체 A에 배정했습니다. 이전 점검기록 대조와 이관 확인을 함께 진행합니다.'],
+        ['REPORT',4,'1차 점검 결과를 제출했습니다. 휴게공간 안내표지와 유아동반 동선의 보완 항목을 첨부했습니다.'],
+        ['REVIEW',2,'이전 자료실의 2024년 점검기록과 조치 완료 근거를 대조해 주세요. 이관 대상과 보존 대상도 구분해 재제출을 요청합니다.'],
+        ['HANDOVER',2,'전임 담당자 인수인계 메모에 “자료 이관 후 폐기”만 남아 있습니다. 완료 담당자와 확인 근거를 이번 작업에 남깁니다.'],
+        ['ARCHIVE',2,'구형 자료실은 이관 확인 전까지 제한적으로 유지합니다. 자료 소유 업체와 현재 배정 범위를 확인한 뒤 접근합니다.'],
+    ];
+    foreach($updates as [$type,$actor,$body]) { query('INSERT INTO job_updates(job_id,actor_id,update_type,body) VALUES(?,?,?,?)',[$scenarioId,$actor,$type,$body]); }
+    $content="[SYNTHETIC-ONLY] 가족휴게공간 개선사업 이전 점검기록\n관리번호: HAC-2026-FL-014-ARC\n작성년도: 2024\n상태: 신규 포털 이관 확인 대기\n내용: 안내표지와 휴게공간 동선에 대한 합성 점검기록입니다. 실제 공항·개인·운영 정보는 포함하지 않습니다.\n";
+    $stored='hac-2026-fl-014-legacy.txt';
+    if(!is_dir(APP_ROOT.'/storage/documents')) { mkdir(APP_ROOT.'/storage/documents',0770,true); }
+    file_put_contents(APP_ROOT.'/storage/documents/'.$stored,$content);
+    query('INSERT INTO documents(job_id,uploaded_by,original_filename,stored_filename,mime_type,file_size) VALUES(?,?,?,?,?,?)',[$scenarioId,4,'가족휴게공간_2024_이전점검기록.txt',$stored,'text/plain',strlen($content)]);
+}
 echo "Portal notices, reports and synthetic documents ready.\n";

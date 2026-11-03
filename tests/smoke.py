@@ -92,6 +92,19 @@ class PortalChecks(unittest.TestCase):
         self.assertEqual(moved.get('/download.php?id=1')[0],403)
         self.assertEqual(moved.get('/legacy/download.php?id=1')[0],200 if args.mode=='legacy-authz' else 403)
 
+    def test_03b_handover_case_and_legacy_context(self):
+        c=Client(); self.assertEqual(c.login('company_a')[0],200)
+        body=c.get('/portal/jobs.php?'+urllib.parse.urlencode({'q':'가족휴게공간'}))[1]
+        match=re.search(r'/portal/job\.php\?id=(\d+)',body)
+        self.assertIsNotNone(match)
+        detail=c.get('/portal/job.php?id='+match.group(1))[1]
+        self.assertIn('HAC-2026-FL-014',detail)
+        self.assertIn('업무·인수인계 기록',detail)
+        self.assertIn('자료 이관',detail)
+        archive=c.get('/legacy/')[1]
+        self.assertIn('이관 확인 원칙',archive)
+        self.assertIn('가족휴게공간_2024_이전점검기록.txt',archive)
+
     @unittest.skipUnless(args.mode=='baseline','Workflow mutation runs once in baseline')
     def test_04_report_upload_review_and_state_conflict(self):
         c=Client(); c.login('company_a'); body=c.get('/portal/job.php?id=1')[1]
